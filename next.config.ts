@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   cacheComponents: true,
+  images: {
+    // Temporary: Unsplash placeholder photos until the real soomoo shoot is ready.
+    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com", pathname: "/**" }],
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {

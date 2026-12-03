@@ -1,0 +1,111 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { cart } from "../lib/cart";
+import { formatPrice, type Product } from "../lib/products";
+
+export default function ProductBuy({ product }: { product: Product }) {
+  const [color, setColor] = useState(product.colors[0].name);
+  const [size, setSize] = useState<string | null>(null);
+  const [added, setAdded] = useState(false);
+  const [needSize, setNeedSize] = useState(false);
+
+  const add = () => {
+    if (!size) {
+      setNeedSize(true);
+      return;
+    }
+    cart.add({ slug: product.slug, color, size });
+    setAdded(true);
+  };
+
+  return (
+    <div className="grid gap-[22px]">
+      <div>
+        {product.isNew && <p className="mb-2.5 text-sm text-muted">New in</p>}
+        <h1 className="font-serif text-[clamp(2.6rem,4.6vw,4.2rem)] leading-[0.92]">{product.name}</h1>
+        <p className="mt-3 text-xl tabular-nums">{formatPrice(product.price)}</p>
+      </div>
+      <p className="text-muted">{product.description}</p>
+
+      <div>
+        <p className="mb-2.5 text-sm text-muted">Colour — {color}</p>
+        <div className="flex flex-wrap gap-2">
+          {product.colors.map((c) => (
+            <button
+              key={c.name}
+              type="button"
+              aria-label={c.name}
+              aria-pressed={color === c.name}
+              onClick={() => setColor(c.name)}
+              className={`h-10 w-10 rounded-full shadow-[inset_0_0_0_1px_rgba(20,20,20,.15)] outline-2 outline-offset-[3px] ${color === c.name ? "outline outline-ink" : "outline-transparent"}`}
+              style={{ background: c.hex }}
+            />
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <p className="mb-2.5 text-sm text-muted">Size</p>
+        <div className="flex flex-wrap gap-2">
+          {product.sizes.map((s) => (
+            <button
+              key={s}
+              type="button"
+              aria-pressed={size === s}
+              onClick={() => {
+                setSize(s);
+                setAdded(false);
+                setNeedSize(false);
+              }}
+              className={`h-11 min-w-[52px] rounded-full border px-3 text-[0.9rem] ${size === s ? "border-ink bg-ink text-white" : "border-line"}`}
+            >
+              {s}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <button
+          type="button"
+          onClick={add}
+          className="flex h-[52px] w-full items-center justify-between rounded-full bg-ink px-[26px] text-[0.95rem] text-white"
+        >
+          {added ? "Added to bag" : "Add to bag"} <span aria-hidden="true">{added ? "✓" : "→"}</span>
+        </button>
+        <p className="min-h-[1.2em] pt-2 text-sm text-[#a2412f]" aria-live="polite">
+          {needSize && !size ? "Choose a size first." : added ? <Link href="/bag" className="text-ink underline">View bag</Link> : null}
+        </p>
+      </div>
+
+      <div>
+        <Acc title="Details" open>
+          <ul className="list-disc pl-5">
+            {product.details.map((d) => (
+              <li key={d}>{d}</li>
+            ))}
+          </ul>
+        </Acc>
+        <Acc title="Shipping & returns">Free shipping over $150. Free returns within 30 days.</Acc>
+        <Acc title="Size & fit">True to size. Size up for a looser fit over knitwear.</Acc>
+      </div>
+    </div>
+  );
+}
+
+function Acc({ title, open, children }: { title: string; open?: boolean; children: React.ReactNode }) {
+  return (
+    <details open={open} className="group border-t border-line py-3.5">
+      <summary className="flex cursor-pointer list-none justify-between font-medium [&::-webkit-details-marker]:hidden">
+        {title}
+        <span aria-hidden="true" className="font-normal">
+          <span className="group-open:hidden">+</span>
+          <span className="hidden group-open:inline">–</span>
+        </span>
+      </summary>
+      <div className="mt-2.5 text-[0.92rem] text-muted">{children}</div>
+    </details>
+  );
+}

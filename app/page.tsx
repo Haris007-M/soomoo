@@ -1,69 +1,165 @@
-import Image from "next/image";
+import type { Metadata } from "next";
+import Link from "next/link";
+import ProductCard from "./components/ProductCard";
+import LookRing from "./components/LookRing";
+import Rail from "./components/Rail";
+import Newsletter from "./components/Newsletter";
+import { Banner, PhotoTile, SectionHead } from "./components/Sections";
+import { HEROES } from "./components/heroes/Heroes";
+import { CATEGORIES, HERO_IMAGES, PRODUCTS, getProduct, type Product } from "./lib/products";
+import { KEYWORDS, SITE_DESCRIPTION, SITE_NAME } from "./lib/site";
+
+export const metadata: Metadata = {
+  description: SITE_DESCRIPTION,
+  keywords: KEYWORDS.home,
+  alternates: { canonical: "/" },
+  openGraph: { title: "soomoo — Coats, Jackets & Hoodies", description: SITE_DESCRIPTION, url: "/", siteName: SITE_NAME, type: "website" },
+};
+
+// Which hero the home page uses (1–5). Compare them all at /heroes.
+const HOME_HERO = 1;
+
+const pick = (slug: string) => getProduct(slug) as Product;
+const BEST = ["belted-wool-coat", "cloud-puffer-ivory", "heavy-hoodie-rust", "leather-moto", "camel-wool-overcoat", "soft-hoodie-lilac", "field-bomber"];
+// "Worn by you" mosaic: big, four small, big.
+const SOCIAL = [
+  HERO_IMAGES.lb,
+  pick("cloud-puffer-ivory").images[0],
+  pick("long-line-coat").images[1],
+  pick("city-trench").images[0],
+  pick("soft-hoodie-lilac").images[1],
+  pick("field-bomber").images[1],
+];
+
+const SOCIAL_ALTS = [
+  "Model in a long coat in the snow",
+  "Model in an ivory puffer jacket",
+  "Model in a long line coat",
+  "Model in a city trench coat",
+  "Model in a lilac soft hoodie",
+  "Model in an olive field bomber jacket",
+];
+
+const SERVICES = [
+  { title: "Free shipping", note: "Orders over $150", icon: <path d="M3 8h13v11H3zM16 12h5l4 4v3h-9z M10 20.5a2 2 0 1 1-4 0a2 2 0 1 1 4 0 M22 20.5a2 2 0 1 1-4 0a2 2 0 1 1 4 0" /> },
+  { title: "30-day returns", note: "Free and easy", icon: <path d="M6 11a9 9 0 1 1 1 9 M6 5v6h6" /> },
+  { title: "Secure checkout", note: "Cards and wallets", icon: <path d="M8 12h12a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3z M9 12V9a5 5 0 0 1 10 0v3" /> },
+  { title: "Made to last", note: "Better fabric, fewer pieces", icon: <path d="M14 3l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" /> },
+];
+
+const sec = "mx-auto w-full max-w-[1400px] px-4 pt-[clamp(48px,6vw,96px)] md:px-8";
 
 export default function Home() {
+  const Hero = HEROES.find((h) => h.id === HOME_HERO)!.Component;
+  const newIn = PRODUCTS.filter((p) => p.isNew).slice(0, 4);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <Hero preload />
+
+      {/* Try the look */}
+      <section id="try-the-look" className="mx-auto w-full max-w-[1400px] scroll-mt-24 px-4 pt-24 md:px-8">
+        <div className="mb-7 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+          <h2 className="font-serif text-[clamp(3rem,6vw,5.5rem)] leading-[0.9] tracking-[-0.02em]">Try the Look.</h2>
+          <p className="max-w-[22em] text-muted">Drag, scroll or tap to turn the lineup. The look at the front is yours to shop.</p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <LookRing />
+        <p className="mt-5 text-sm text-muted">Sample products and prices. Photos are Unsplash placeholders until the soomoo shoot.</p>
+      </section>
+
+      {/* Shop by category */}
+      <section className={sec} aria-label="Shop by category">
+        <SectionHead title="Shop by category" href="/shop" link="Shop all" />
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+          {CATEGORIES.map((c, i) => (
+            <Link key={c.slug} href={`/shop/${c.slug}`} className={i === 0 ? "col-span-2 md:col-span-1" : ""}>
+              <PhotoTile src={c.image} alt={c.name} sizes="(min-width: 768px) 33vw, 50vw" className={i === 0 ? "aspect-[16/11] md:aspect-[4/5]" : "aspect-[4/5]"}>
+                <span className="glass absolute bottom-4 left-4 z-10 inline-flex h-11 items-center rounded-full px-[18px] text-[0.92rem] font-medium">{c.name} →</span>
+              </PhotoTile>
+            </Link>
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* New in */}
+      <section className={sec} aria-label="New arrivals">
+        <SectionHead title="New in" href="/shop" link="View all" />
+        <div className="grid grid-cols-2 gap-x-3 gap-y-7 lg:grid-cols-4">
+          {newIn.map((p) => (
+            <ProductCard key={p.slug} product={p} />
+          ))}
+        </div>
+      </section>
+
+      {/* Campaign banner */}
+      <section className={sec} aria-label="Winter campaign">
+        <Banner href="/shop/coats" src={HERO_IMAGES.snow} alt="Model in a white winter coat in a snowy forest" line1="Winter," line2="simplified." cta="Shop coats" position="50% 12%" />
+      </section>
+
+      {/* Him / Her */}
+      <section className={sec} aria-label="For him and for her">
+        <div className="grid grid-cols-2 gap-2 sm:gap-3">
+          {[
+            { label: "Him", href: "/shop?for=men", src: pick("camel-wool-overcoat").images[0] },
+            { label: "Her", href: "/shop?for=women", src: pick("belted-wool-coat").images[1] },
+          ].map((d) => (
+            <Link key={d.label} href={d.href}>
+              <PhotoTile src={d.src} alt={`${d.label}: shop the edit`} sizes="50vw" className="aspect-[4/5]">
+                <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(0,0,0,.35),transparent_45%)]" />
+                <span className="absolute bottom-2.5 left-3.5 z-10 font-serif text-[clamp(3rem,6vw,5.4rem)] leading-none text-white [text-shadow:0_2px_30px_rgba(0,0,0,.25)] sm:bottom-[18px] sm:left-6">
+                  {d.label}
+                </span>
+              </PhotoTile>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Best sellers */}
+      <section className={sec} aria-label="Best sellers">
+        <Rail title="Best sellers">
+          {BEST.map((s) => (
+            <ProductCard key={s} product={pick(s)} sizes="(min-width: 1024px) 25vw, 45vw" />
+          ))}
+        </Rail>
+      </section>
+
+      {/* Why soomoo */}
+      <section className={sec} aria-label="Why soomoo">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {SERVICES.map((s) => (
+            <div key={s.title} className="reveal flex items-center gap-3.5 rounded-3xl border border-line bg-white/55 p-5">
+              <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.4" className="h-7 w-7 flex-none" aria-hidden="true">
+                {s.icon}
+              </svg>
+              <p>
+                <b className="block text-[0.95rem] font-medium leading-tight">{s.title}</b>
+                <span className="text-sm text-muted">{s.note}</span>
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Worn by you */}
+      <section className={sec} aria-label="soomoo on Instagram">
+        <SectionHead title="Worn by you" href="/lookbook" link="Lookbook" />
+        <div className="grid grid-cols-3 gap-2.5 md:grid-flow-col md:grid-cols-6 md:grid-rows-2">
+          {SOCIAL.map((src, i) => {
+            const big = i === 0 || i === SOCIAL.length - 1;
+            return (
+              <Link key={src} href="/lookbook" className={big ? "md:col-span-2 md:row-span-2" : ""}>
+                <PhotoTile src={src} alt={SOCIAL_ALTS[i]} sizes={big ? "(min-width: 768px) 33vw, 33vw" : "(min-width: 768px) 17vw, 33vw"} className={`aspect-square rounded-[1.25rem] ${big ? "md:aspect-auto md:h-full" : ""}`} />
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Newsletter */}
+      <section className={sec} aria-label="Newsletter">
+        <Newsletter image={pick("ivory-overcoat").images[1]} />
+      </section>
+    </>
   );
 }
