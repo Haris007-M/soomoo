@@ -4,7 +4,7 @@ import { Banner } from "../components/Sections";
 import { HERO_IMAGES, getProduct, type Product } from "../lib/products";
 import { KEYWORDS } from "../lib/site";
 import { pageMeta } from "../lib/seo";
-//code update teting
+
 export const metadata: Metadata = pageMeta({
   title: "About",
   description: "About soomoo: a small outerwear label making coats, jackets and hoodies in fewer, better pieces.",
