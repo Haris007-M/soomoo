@@ -1,8 +1,10 @@
+import { BRAND } from "./brand";
+
 // Site-wide constants. Set NEXT_PUBLIC_SITE_URL to the real domain before launch (used for canonical links,
 // social tags, sitemap.xml and structured data). The default below is a placeholder.
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://soomoo.example").replace(/\/$/, "");
-export const SITE_NAME = "soomoo";
-export const SITE_DESCRIPTION = "Minimal outerwear by soomoo: coats, jackets and hoodies for him and her. Fewer pieces, made to last.";
+export const SITE_NAME: string = BRAND.name;
+export const SITE_DESCRIPTION: string = BRAND.description;
 
 export const KEYWORDS = {
   home: ["soomoo", "minimal outerwear", "wool coats", "puffer jackets", "heavyweight hoodies", "mens coats", "womens coats", "winter coats", "jackets", "hoodies", "capsule wardrobe"],

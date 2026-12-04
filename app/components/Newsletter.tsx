@@ -4,12 +4,12 @@ import Image from "next/image";
 import { useState } from "react";
 
 // Sign-up card. Nothing is sent yet: the store isn't live.
-export default function Newsletter({ image }: { image: string }) {
+export default function Newsletter({ image, alt = "" }: { image: string; alt?: string }) {
   const [msg, setMsg] = useState("");
   return (
     <div className="grid overflow-hidden rounded-[2rem] bg-ink text-white md:grid-cols-2">
       <div className="relative min-h-[220px] md:min-h-[320px]">
-        <Image src={image} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+        <Image src={image} alt={alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
       </div>
       <div className="flex flex-col justify-center gap-[18px] p-[clamp(28px,5vw,64px)]">
         <h2 className="font-serif text-[clamp(2.4rem,4.4vw,4rem)] leading-[0.95]">First to know.</h2>

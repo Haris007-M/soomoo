@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BRAND } from "../lib/brand";
 
 const COLS = [
   {
@@ -11,7 +12,7 @@ const COLS = [
     ],
   },
   {
-    title: "soomoo",
+    title: BRAND.name,
     links: [
       { label: "Lookbook", href: "/lookbook" },
       { label: "Blog", href: "/blog" },
@@ -34,14 +35,14 @@ export default function Footer() {
   return (
     <footer className="relative mx-auto mt-[clamp(56px,7vw,110px)] w-full max-w-[1400px] px-4 pb-7 md:px-8">
       <p aria-hidden="true" className="relative z-0 select-none font-serif text-[clamp(5rem,19vw,17rem)] leading-[0.8] tracking-[-0.04em]">
-        soomoo
+        {BRAND.name}
       </p>
       <div
         className="reveal relative z-10 rounded-[1.75rem] border border-white/65 bg-white/40 p-[clamp(22px,3vw,40px)] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_18px_50px_-18px_rgba(20,20,20,0.25)] backdrop-blur-[26px] backdrop-saturate-180"
         style={{ marginTop: "calc(clamp(5rem, 19vw, 17rem) * -0.27)" }}
       >
         <div className="grid grid-cols-2 gap-7 lg:grid-cols-[1.4fr_repeat(3,minmax(0,1fr))]">
-          <p className="max-w-[18em] text-muted">Coats, jackets and hoodies. Fewer pieces, made to last.</p>
+          <p className="max-w-[18em] text-muted">{BRAND.blurb}</p>
           {COLS.map((c) => (
             <div key={c.title}>
               <h4 className="mb-3 text-sm font-medium text-muted">{c.title}</h4>
@@ -59,7 +60,7 @@ export default function Footer() {
         </div>
         <div className="mt-[34px] flex flex-wrap justify-between gap-4 border-t border-ink/10 pt-4 text-xs text-muted">
           <span>
-            © 2026 soomoo ·{" "}
+            © {BRAND.footer.year} {BRAND.name} ·{" "}
             <Link href="/privacy" className="underline-offset-[3px] hover:underline">
               Privacy
             </Link>{" "}
@@ -68,7 +69,7 @@ export default function Footer() {
               Terms
             </Link>
           </span>
-          <span>Sample site — products and prices are placeholders</span>
+          <span>{BRAND.footer.sampleNote}</span>
         </div>
       </div>
     </footer>

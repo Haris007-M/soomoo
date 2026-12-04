@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { BRAND } from "../lib/brand";
 import Logo from "./Logo";
 import { countOf, useCart } from "../lib/cart";
 
@@ -258,7 +259,7 @@ export default function Navbar() {
           className={`rounded-full px-4 py-2.5 transition-all duration-500 ${
             scrolled ? "glass" : "border border-transparent"
           }`}
-          aria-label="soomoo home"
+          aria-label={`${BRAND.name} home`}
         >
           <Logo />
         </Link>

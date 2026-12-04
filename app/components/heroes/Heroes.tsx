@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import LookLineup from "../LookLineup";
-import { HERO_IMAGES, PRODUCTS, formatPrice } from "../../lib/products";
+import { BRAND } from "../../lib/brand";
+import { HERO_IMAGES, PRODUCTS, formatPrice, getProduct, type Product } from "../../lib/products";
 
 // Five hero options to choose from. Preview them all at /heroes.
 
@@ -22,19 +23,20 @@ function PrimaryCta({ href = "/shop", children }: { href?: string; children: Rea
 
 /* 1 — Editorial portrait (MORÉ style): serif headline on a warm card, portrait melting into it, leaf shadow. */
 export function HeroEditorial({ preload }: HeroProps) {
+  const featured = getProduct("cloud-puffer-black") as Product;
   return (
     <section className="mx-auto w-full max-w-[1400px] px-4 pt-24 md:px-8 md:pt-28">
       <div className="relative grid overflow-hidden rounded-[2rem] bg-[linear-gradient(105deg,#ede8e0_0%,#e7e1d8_60%,#e2dbd1_100%)] md:min-h-[min(calc(100svh-8rem),760px)] md:grid-cols-[0.95fr_1.05fr]">
         <LeafShadow />
         <div className="relative z-10 flex flex-col justify-center px-6 pb-2 pt-10 md:px-[clamp(24px,5vw,72px)] md:py-14">
-          <p className="mb-6 text-sm text-muted">Winter ’26 collection</p>
+          <p className="mb-6 text-sm text-muted">{BRAND.season}</p>
           <h1 className="font-serif text-[clamp(3.6rem,7.4vw,7.6rem)] leading-[0.9] tracking-[-0.02em]">
             Modern
             <br />
             Essentials
           </h1>
           <p className="mt-6 max-w-[15em] font-serif text-[clamp(1.25rem,1.8vw,1.6rem)] italic leading-snug">
-            Timeless pieces for a modern wardrobe.
+            {BRAND.tagline}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <PrimaryCta>Shop Collection</PrimaryCta>
@@ -46,16 +48,18 @@ export function HeroEditorial({ preload }: HeroProps) {
         <div className="relative h-[420px] md:h-auto">
           {/* White studio background blends into the card (multiply) and fades in from the text side */}
           <Image
-            src={HERO_IMAGES.portrait}
-            alt="soomoo model, hair in a loose bun"
+            src={featured.images[0]}
+            alt="soomoo model in a black quilted puffer jacket, hand in pocket"
             fill
             preload={preload}
             sizes="(min-width: 768px) 55vw, 100vw"
-            className="object-cover object-[50%_20%] mix-blend-multiply [mask-image:linear-gradient(180deg,transparent_0,#000_22%)] md:object-[62%_30%] md:[mask-image:linear-gradient(90deg,transparent_0,#000_30%)]"
+            className="object-cover object-[50%_28%] mix-blend-multiply [mask-image:linear-gradient(180deg,transparent_0,#000_22%)] md:object-[50%_36%] md:[mask-image:linear-gradient(90deg,transparent_0,#000_22%)]"
           />
-          <Link href="/product/belted-wool-coat" className="glass absolute bottom-5 right-5 z-10 rounded-2xl px-4 py-3">
-            <span className="block text-xs text-ink/70">Featured</span>
-            <span className="block text-sm font-medium">Belted Wool Coat — {formatPrice(310)}</span>
+          <Link href={`/product/${featured.slug}`} className="glass absolute bottom-5 right-5 z-10 rounded-2xl px-4 py-3">
+            <span className="block text-xs text-ink/70">Best seller</span>
+            <span className="block text-sm font-medium">
+              {featured.name} — {formatPrice(featured.price)}
+            </span>
           </Link>
         </div>
       </div>

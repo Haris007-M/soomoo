@@ -1,26 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans, Instrument_Serif } from "next/font/google";
+import type { CSSProperties } from "react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import JsonLd from "./components/JsonLd";
+import { BRAND } from "./lib/brand";
+import { sans, serif } from "./lib/fonts";
 import { KEYWORDS, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./lib/site";
 import "./globals.css";
 
-const sans = Instrument_Sans({
-  variable: "--font-instrument-sans",
-  subsets: ["latin"],
-});
-
-const serif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-});
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "soomoo — Coats, Jackets & Hoodies", template: "%s — soomoo" },
+  title: { default: `${BRAND.name} — Coats, Jackets & Hoodies`, template: `%s — ${BRAND.name}` },
   description: "Minimal outerwear by soomoo: coats, jackets and hoodies.",
   applicationName: SITE_NAME,
   keywords: KEYWORDS.home,
@@ -29,7 +19,10 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, googleBot: { "max-image-preview": "large" } },
 };
 
-export const viewport: Viewport = { themeColor: "#f1eee9" };
+export const viewport: Viewport = { themeColor: BRAND.colors.bone };
+
+// Brand colours become CSS variables (the globals.css values are only fallbacks).
+const brandVars = { "--bone": BRAND.colors.bone, "--sand": BRAND.colors.sand, "--ink": BRAND.colors.ink, "--muted": BRAND.colors.muted } as CSSProperties;
 
 const siteLd = {
   "@context": "https://schema.org",
@@ -41,7 +34,7 @@ const siteLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${sans.variable} ${serif.variable} h-full antialiased`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${sans.variable} ${serif.variable} h-full antialiased`} style={brandVars}>
       <body className="flex min-h-full flex-col">
         <JsonLd data={siteLd} />
         <Navbar />

@@ -158,7 +158,7 @@ export default function Home() {
 
       {/* Newsletter */}
       <section className={sec} aria-label="Newsletter">
-        <Newsletter image={pick("ivory-overcoat").images[1]} />
+        <Newsletter image={pick("belted-wool-coat").images[1]} alt="Woman in a camel belted wool coat over a sage knit" />
       </section>
     </>
   );

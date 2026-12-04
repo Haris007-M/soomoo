@@ -1,3 +1,4 @@
+import { BRAND } from "./brand";
 // Placeholder catalogue. Photos are free Unsplash images used until the soomoo
 // shoot is ready (see docs/image-prompts.md). Names, prices and copy are temporary.
 
@@ -235,5 +236,5 @@ export const LOOKBOOK = [
 
 export const getProduct = (slug: string) => PRODUCTS.find((p) => p.slug === slug);
 export const byCategory = (c: Category) => PRODUCTS.filter((p) => p.category === c);
-export const formatPrice = (n: number) => `$${n}`;
+export const formatPrice = (n: number) => `${BRAND.store.currency}${n}`;
 export const isCategory = (s: string): s is Category => CATEGORIES.some((c) => c.slug === s);
