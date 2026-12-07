@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import JsonLd from "./components/JsonLd";
+import WhatsAppChat from "./components/WhatsAppChat";
 import { BRAND } from "./lib/brand";
 import { sans, serif } from "./lib/fonts";
 import { KEYWORDS, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./lib/site";
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
+        <WhatsAppChat />
       </body>
     </html>
   );

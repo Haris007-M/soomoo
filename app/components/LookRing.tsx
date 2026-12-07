@@ -185,7 +185,8 @@ export default function LookRing() {
             type="button"
             tabIndex={-1}
             aria-label={l.name}
-            className="absolute left-1/2 top-1/2 h-[78%] origin-center will-change-transform"
+            style={{ height: `${78 * (l.scale ?? 1)}%`, top: `${50 + 39 * (1 - (l.scale ?? 1))}%` }}
+            className="absolute left-1/2 origin-center will-change-transform"
           >
             {/* Cut-out model (transparent background), full length, centred on the ring */}
             <Image

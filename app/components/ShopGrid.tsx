@@ -5,12 +5,8 @@ import { useState } from "react";
 import ProductCard from "./ProductCard";
 import type { Product } from "../lib/products";
 
-// "Who for" lives in the URL (?for=men / ?for=women) so the Him / Her links on the home page land filtered.
-const WHO = [
-  { id: "all", label: "Everyone" },
-  { id: "men", label: "Him" },
-  { id: "women", label: "Her" },
-] as const;
+// Men's wear only for now, so the Him / Her switch is hidden. Add entries here to bring it back (?for=men / ?for=women).
+const WHO: { id: "all" | "men" | "women"; label: string }[] = [];
 
 const SORTS = [
   { id: "new", label: "Newest" },

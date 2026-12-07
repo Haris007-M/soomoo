@@ -43,7 +43,7 @@ export const POSTS: Post[] = [
         "Camel, charcoal, black and oat go with almost everything. If this is your only coat, start there and add colour with a hoodie or scarf instead.",
       ],
     ],
-    shop: ["camel-wool-overcoat", "belted-wool-coat", "long-line-coat"],
+    shop: ["camel-wool-overcoat", "camel-wool-shacket", "sherpa-denim-jacket"],
   },
   {
     slug: "wool-coat-or-puffer",
@@ -52,7 +52,7 @@ export const POSTS: Post[] = [
     date: "2026-11-04",
     read: 3,
     tag: "Guides",
-    cover: ["cloud-puffer-ivory", 0],
+    cover: ["navy-light-puffer", 0],
     body: [
       [
         "How each keeps you warm",
@@ -71,7 +71,7 @@ export const POSTS: Post[] = [
         "If you can only have one, pick the one that suits your weather. If you can have two, a wool coat and a puffer cover almost every winter day.",
       ],
     ],
-    shop: ["cloud-puffer-black", "cloud-puffer-ivory", "ivory-overcoat"],
+    shop: ["cloud-puffer-black", "navy-light-puffer", "ivory-overcoat"],
   },
   {
     slug: "heavyweight-hoodie-guide",
@@ -95,7 +95,7 @@ export const POSTS: Post[] = [
         "A boxy fit should be wider through the body with shoulders that drop slightly. Sleeves should end at the wrist with the cuff gathered, not bunched.",
       ],
     ],
-    shop: ["heavy-hoodie-rust", "everyday-hoodie-grey", "soft-hoodie-lilac"],
+    shop: ["heavy-hoodie-rust", "everyday-hoodie-grey", "black-zip-hoodie"],
   },
   {
     slug: "how-to-care-for-a-wool-coat",
@@ -104,7 +104,7 @@ export const POSTS: Post[] = [
     date: "2026-10-07",
     read: 3,
     tag: "Care",
-    cover: ["belted-wool-coat", 1],
+    cover: ["camel-wool-shacket", 1],
     body: [
       [
         "Brush it after wearing",
@@ -123,7 +123,7 @@ export const POSTS: Post[] = [
         "At the end of winter, clean it, then store it in a breathable cotton bag with cedar to keep moths away. Avoid plastic covers.",
       ],
     ],
-    shop: ["belted-wool-coat", "camel-wool-overcoat", "city-trench"],
+    shop: ["camel-wool-shacket", "camel-wool-overcoat", "leather-flight-jacket"],
   },
 ];
 

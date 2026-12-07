@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
+import { BRAND } from "../lib/brand";
 import { cart, useCart } from "../lib/cart";
 import { formatPrice, getProduct } from "../lib/products";
 
@@ -10,6 +12,7 @@ const SHIPPING = 12;
 
 export default function BagView() {
   const items = useCart();
+  const [waUrl, setWaUrl] = useState("");
   const rows = items.flatMap((i) => {
     const p = getProduct(i.slug);
     return p ? [{ ...i, p }] : [];
@@ -21,7 +24,7 @@ export default function BagView() {
     return (
       <div className="grid items-center gap-6 md:grid-cols-2">
         <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-sand">
-          <Image src={getProduct("soft-hoodie-lilac")!.images[0]} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+          <Image src={getProduct("black-zip-hoodie")!.images[0]} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
         </div>
         <div>
           <h2 className="font-serif text-[clamp(2.4rem,4.4vw,4rem)] leading-[0.95]">Your bag is empty.</h2>
@@ -87,10 +90,70 @@ export default function BagView() {
           <span>Total</span>
           <span className="tabular-nums">{formatPrice(subtotal + ship)}</span>
         </div>
-        <button type="button" disabled className="flex h-[52px] cursor-not-allowed items-center justify-between rounded-full bg-ink px-[26px] text-[0.95rem] text-white opacity-50">
-          Checkout <span aria-hidden="true">→</span>
-        </button>
-        <small className="text-muted">Checkout opens with the store launch.</small>
+        <form
+          className="grid gap-2.5 border-t border-line pt-4"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const f = new FormData(e.currentTarget);
+            const v = (k: string) => String(f.get(k) ?? "").trim();
+            const lines = rows.map(
+              (r, n) => `${n + 1}. ${r.p.name} (${r.color}, ${r.size}) x ${r.qty} = ${formatPrice(r.p.price * r.qty)}`,
+            );
+            const text = [
+              "New order from the soomoo website",
+              "",
+              ...lines,
+              "",
+              `Subtotal: ${formatPrice(subtotal)}`,
+              `Shipping: ${ship ? formatPrice(ship) : "Free"}`,
+              `Total: ${formatPrice(subtotal + ship)}`,
+              "",
+              `Name: ${v("name")}`,
+              `Phone: ${v("phone")}`,
+              `City: ${v("city")}`,
+              `Address: ${v("address")}`,
+            ].join("\n");
+            const url = `https://wa.me/${BRAND.store.whatsapp}?text=${encodeURIComponent(text)}`;
+            setWaUrl(url);
+            window.open(url, "_blank", "noopener");
+          }}
+        >
+          <p className="font-medium">Your details</p>
+          {[
+            { name: "name", label: "Full name", type: "text", auto: "name" },
+            { name: "phone", label: "Phone number", type: "tel", auto: "tel" },
+            { name: "city", label: "City", type: "text", auto: "address-level2" },
+          ].map((x) => (
+            <input
+              key={x.name}
+              name={x.name}
+              type={x.type}
+              required
+              autoComplete={x.auto}
+              placeholder={x.label}
+              aria-label={x.label}
+              className="h-12 rounded-full border border-line bg-white/70 px-5 text-base outline-none focus:border-ink"
+            />
+          ))}
+          <textarea
+            name="address"
+            required
+            rows={3}
+            autoComplete="street-address"
+            placeholder="Full address"
+            aria-label="Full address"
+            className="rounded-3xl border border-line bg-white/70 px-5 py-3 text-base outline-none focus:border-ink"
+          />
+          <button type="submit" className="flex h-[52px] items-center justify-between rounded-full bg-[#25D366] px-[26px] text-[0.95rem] font-medium text-[#06361a]">
+            Order on WhatsApp <span aria-hidden="true">→</span>
+          </button>
+          {waUrl && (
+            <a href={waUrl} target="_blank" rel="noopener" className="text-sm underline">
+              WhatsApp didn’t open? Tap here
+            </a>
+          )}
+          <small className="text-muted">Your order opens in WhatsApp already written. Press Send there to place it. We confirm on the same number.</small>
+        </form>
       </aside>
     </div>
   );

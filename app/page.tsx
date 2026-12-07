@@ -20,24 +20,34 @@ export const metadata: Metadata = {
 const HOME_HERO = 1;
 
 const pick = (slug: string) => getProduct(slug) as Product;
-const BEST = ["belted-wool-coat", "cloud-puffer-ivory", "heavy-hoodie-rust", "leather-moto", "camel-wool-overcoat", "soft-hoodie-lilac", "field-bomber"];
+const BEST = ["camel-wool-shacket", "navy-light-puffer", "heavy-hoodie-rust", "leather-moto", "camel-wool-overcoat", "black-zip-hoodie", "field-bomber"];
 // "Worn by you" mosaic: big, four small, big.
 const SOCIAL = [
   HERO_IMAGES.lb,
-  pick("cloud-puffer-ivory").images[0],
-  pick("long-line-coat").images[1],
-  pick("city-trench").images[0],
-  pick("soft-hoodie-lilac").images[1],
+  pick("navy-light-puffer").images[0],
+  pick("sherpa-denim-jacket").images[1],
+  pick("leather-flight-jacket").images[0],
+  pick("black-zip-hoodie").images[1],
   pick("field-bomber").images[1],
 ];
 
 const SOCIAL_ALTS = [
-  "Model in a long coat in the snow",
-  "Model in an ivory puffer jacket",
-  "Model in a long line coat",
-  "Model in a city trench coat",
-  "Model in a lilac soft hoodie",
-  "Model in an olive field bomber jacket",
+  "Man in an olive bomber jacket",
+  "Man in a navy light puffer",
+  "Man in a sherpa-lined denim jacket",
+  "Man in a black leather flight jacket",
+  "Man in a black zip hoodie",
+  "Man in an olive field bomber jacket",
+];
+
+// "Shop by style": one photo per style, linking to the matching category.
+const STYLES = [
+  { label: "Puffer", href: "/shop/jackets", src: pick("cloud-puffer-black").images[1] },
+  { label: "Bomber", href: "/shop/jackets", src: pick("field-bomber").images[0] },
+  { label: "Denim", href: "/shop/jackets", src: "/images/products/style-denim.jpg" },
+  { label: "Leather Jacket", href: "/shop/jackets", src: pick("leather-moto").images[0] },
+  { label: "Wool Coat", href: "/shop/coats", src: pick("camel-wool-overcoat").images[0] },
+  { label: "Hoodie", href: "/shop/hoodies", src: pick("everyday-hoodie-grey").images[1] },
 ];
 
 const SERVICES = [
@@ -81,6 +91,19 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Shop by style */}
+      <section className={sec} aria-label="Shop by style">
+        <SectionHead title="Shop by style" href="/shop" link="Shop all" />
+        <div className="grid grid-cols-2 gap-x-3 gap-y-6 min-[521px]:grid-cols-3 min-[981px]:grid-cols-6">
+          {STYLES.map((t) => (
+            <Link key={t.label} href={t.href} className="group block text-center">
+              <PhotoTile src={t.src} alt={t.label} sizes="(min-width: 981px) 16vw, (min-width: 521px) 33vw, 50vw" className="aspect-[3/4] rounded-[22px]" />
+              <span className="mt-3 block text-[0.92rem] font-medium">{t.label}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       {/* New in */}
       <section className={sec} aria-label="New arrivals">
         <SectionHead title="New in" href="/shop" link="View all" />
@@ -93,15 +116,15 @@ export default function Home() {
 
       {/* Campaign banner */}
       <section className={sec} aria-label="Winter campaign">
-        <Banner href="/shop/coats" src={HERO_IMAGES.snow} alt="Model in a white winter coat in a snowy forest" line1="Winter," line2="simplified." cta="Shop coats" position="50% 12%" />
+        <Banner href="/shop/coats" src={HERO_IMAGES.snow} alt="Man in an ivory overcoat" line1="Winter," line2="simplified." cta="Shop coats" position="50% 12%" />
       </section>
 
-      {/* Him / Her */}
-      <section className={sec} aria-label="For him and for her">
+      {/* Menswear */}
+      <section className={sec} aria-label="Menswear">
         <div className="grid grid-cols-2 gap-2 sm:gap-3">
           {[
-            { label: "Him", href: "/shop?for=men", src: pick("camel-wool-overcoat").images[0] },
-            { label: "Her", href: "/shop?for=women", src: pick("belted-wool-coat").images[1] },
+            { label: "Coats", href: "/shop/coats", src: pick("camel-wool-overcoat").images[0] },
+            { label: "Jackets", href: "/shop/jackets", src: pick("leather-moto").images[0] },
           ].map((d) => (
             <Link key={d.label} href={d.href}>
               <PhotoTile src={d.src} alt={`${d.label}: shop the edit`} sizes="50vw" className="aspect-[4/5]">
@@ -158,7 +181,7 @@ export default function Home() {
 
       {/* Newsletter */}
       <section className={sec} aria-label="Newsletter">
-        <Newsletter image={pick("belted-wool-coat").images[1]} alt="Woman in a camel belted wool coat over a sage knit" />
+        <Newsletter image={pick("camel-wool-shacket").images[1]} alt="Man in a beige overcoat on a city street" />
       </section>
     </>
   );

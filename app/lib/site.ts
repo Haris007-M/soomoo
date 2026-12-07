@@ -7,8 +7,8 @@ export const SITE_NAME: string = BRAND.name;
 export const SITE_DESCRIPTION: string = BRAND.description;
 
 export const KEYWORDS = {
-  home: ["soomoo", "minimal outerwear", "wool coats", "puffer jackets", "heavyweight hoodies", "mens coats", "womens coats", "winter coats", "jackets", "hoodies", "capsule wardrobe"],
-  shop: ["shop coats", "shop jackets", "shop hoodies", "wool overcoat", "puffer jacket", "leather jacket", "heavyweight hoodie", "mens outerwear", "womens outerwear", "soomoo"],
+  home: ["soomoo", "minimal outerwear", "wool coats", "puffer jackets", "heavyweight hoodies", "mens coats", "winter coats", "jackets", "hoodies", "capsule wardrobe"],
+  shop: ["shop coats", "shop jackets", "shop hoodies", "wool overcoat", "puffer jacket", "leather jacket", "heavyweight hoodie", "mens outerwear", "soomoo"],
   product: ["soomoo coat", "soomoo jacket", "soomoo hoodie", "buy winter coat online", "outerwear sizes", "wool coat", "puffer jacket"],
   lookbook: ["lookbook", "winter 2026 outfits", "coat outfits", "jacket outfits", "hoodie outfits", "minimal style", "soomoo"],
   about: ["about soomoo", "outerwear brand", "minimal clothing", "made to last", "quiet design", "better fabric"],

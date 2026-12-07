@@ -6,7 +6,7 @@ export const BRAND = {
   // Identity
   name: "soomoo",
   tagline: "Timeless pieces for a modern wardrobe.",
-  description: "Minimal outerwear by soomoo: coats, jackets and hoodies for him and her. Fewer pieces, made to last.",
+  description: "Minimal outerwear by soomoo: coats, jackets and hoodies for men. Fewer pieces, made to last.",
   blurb: "Coats, jackets and hoodies. Fewer pieces, made to last.", // short line in the footer
   season: "Winter ’26 collection",
 
@@ -21,6 +21,7 @@ export const BRAND = {
   // Store promises and money
   store: {
     currency: "$",
+    whatsapp: "923479022747", // orders and chat arrive here: country code + number, digits only (+92 347 9022747)
     freeShippingOver: 150,
     returnDays: 30,
   },

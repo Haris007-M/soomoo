@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMeta({
   noindex: true,
 });
 
-const PAIR = ["heavy-hoodie-rust", "field-bomber", "city-trench", "soft-hoodie-lilac"].map((s) => getProduct(s) as Product);
+const PAIR = ["heavy-hoodie-rust", "field-bomber", "leather-flight-jacket", "black-zip-hoodie"].map((s) => getProduct(s) as Product);
 
 export default function BagPage() {
   return (

@@ -125,7 +125,7 @@ export function HeroTypography({ preload }: HeroProps) {
 export function HeroFullBleed({ preload }: HeroProps) {
   return (
     <section className="relative h-svh min-h-[640px] w-full overflow-hidden bg-ink">
-      <Image src={HERO_IMAGES.snow} alt="Model in a white winter coat in the snow" fill preload={preload} sizes="100vw" className="object-cover" />
+      <Image src={HERO_IMAGES.snow} alt="Man in an ivory overcoat" fill preload={preload} sizes="100vw" className="object-cover" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
       <div className="absolute inset-x-0 bottom-0 mx-auto flex w-full max-w-[1400px] flex-col justify-between gap-8 px-4 pb-10 md:flex-row md:items-end md:px-8 md:pb-14">
         <div className="text-white">
@@ -158,27 +158,27 @@ export function HeroFullBleed({ preload }: HeroProps) {
   );
 }
 
-/* 4 — Him & Her: the two soomoo models side by side with the message in the middle. */
+/* 4 — Duo: the two soomoo models side by side with the message in the middle. */
 export function HeroDuo({ preload }: HeroProps) {
   return (
     <section className="mx-auto w-full max-w-[1400px] px-4 pt-24 md:px-8 md:pt-28">
       <div className="grid gap-3 lg:min-h-[calc(100svh-8rem)] lg:grid-cols-[1fr_minmax(300px,0.8fr)_1fr]">
         <div className="order-2 grid grid-cols-2 gap-3 lg:contents">
           <Link href="/shop/coats" className="group relative min-h-[300px] overflow-hidden rounded-[2rem] bg-sand lg:order-1">
-            <Image src={HERO_IMAGES.him} alt="Him: camel wool overcoat" fill preload={preload} sizes="(min-width: 1024px) 33vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
-            <span className="glass absolute bottom-4 left-4 rounded-full px-4 py-2 text-sm font-medium">Him →</span>
+            <Image src={HERO_IMAGES.him} alt="Camel wool overcoat" fill preload={preload} sizes="(min-width: 1024px) 33vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+            <span className="glass absolute bottom-4 left-4 rounded-full px-4 py-2 text-sm font-medium">Coats →</span>
           </Link>
           <Link href="/shop/coats" className="group relative min-h-[300px] overflow-hidden rounded-[2rem] bg-sand lg:order-3">
-            <Image src={HERO_IMAGES.her} alt="Her: belted wool coat" fill sizes="(min-width: 1024px) 33vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
-            <span className="glass absolute bottom-4 left-4 rounded-full px-4 py-2 text-sm font-medium">Her →</span>
+            <Image src={HERO_IMAGES.him2} alt="Camel wool overcoat, second look" fill sizes="(min-width: 1024px) 33vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+            <span className="glass absolute bottom-4 left-4 rounded-full px-4 py-2 text-sm font-medium">Overcoats →</span>
           </Link>
         </div>
         <div className="order-1 flex flex-col items-center justify-center rounded-[2rem] px-4 py-10 text-center lg:order-2">
-          <p className="mb-5 text-sm text-muted">Winter ’26 · for him & her</p>
+          <p className="mb-5 text-sm text-muted">Winter ’26 · menswear</p>
           <h1 className="font-serif text-[clamp(3.2rem,6vw,6rem)] leading-[0.9] tracking-[-0.02em]">
             Made for
             <br />
-            <em>the two of you.</em>
+            <em>every cold day.</em>
           </h1>
           <p className="mt-6 max-w-xs text-muted">Coats, jackets and hoodies, cut clean for everyday cold.</p>
           <div className="mt-8">
@@ -192,7 +192,7 @@ export function HeroDuo({ preload }: HeroProps) {
 
 /* 5 — Lineup: "Try the look" row of models, the chosen one comes forward. */
 export function HeroLineup({ preload }: HeroProps) {
-  const picks = ["heavy-hoodie-rust", "belted-wool-coat", "camel-wool-overcoat", "cloud-puffer-ivory", "leather-moto"];
+  const picks = ["heavy-hoodie-rust", "camel-wool-shacket", "camel-wool-overcoat", "navy-light-puffer", "leather-moto"];
   const items = picks.map((slug) => {
     const p = PRODUCTS.find((x) => x.slug === slug)!;
     return { slug, name: p.name, price: formatPrice(p.price), image: p.images[0] };
@@ -214,6 +214,6 @@ export const HEROES = [
   { id: 1, name: "Editorial portrait", note: "Serif headline on a warm card, portrait melting into it. Magazine feel.", Component: HeroEditorial },
   { id: 2, name: "Typography", note: "Giant soomoo wordmark with the model cutting through it.", Component: HeroTypography },
   { id: 3, name: "Full-bleed photo", note: "One full-screen campaign photo. Glass navbar sits on top of it.", Component: HeroFullBleed },
-  { id: 4, name: "Him & Her", note: "Your two models side by side, message in the middle.", Component: HeroDuo },
+  { id: 4, name: "Duo", note: "Your two models side by side, message in the middle.", Component: HeroDuo },
   { id: 5, name: "Try the look", note: "A row of models; the chosen look comes forward. Auto-plays.", Component: HeroLineup },
 ] as const;

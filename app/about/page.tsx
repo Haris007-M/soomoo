@@ -17,8 +17,8 @@ const img = (slug: string, i: number) => (getProduct(slug) as Product).images[i]
 // Placeholder story copy: replace with the real soomoo story.
 const VALUES = [
   { title: "Better fabric", text: "Wool blends, heavy fleece, recycled fills.", src: img("heavy-hoodie-rust", 0) },
-  { title: "Quiet design", text: "No logos shouting. Just good lines.", src: img("city-trench", 1) },
-  { title: "Made to last", text: "Pieces you keep, not replace.", src: img("cloud-puffer-ivory", 1) },
+  { title: "Quiet design", text: "No logos shouting. Just good lines.", src: img("leather-flight-jacket", 1) },
+  { title: "Made to last", text: "Pieces you keep, not replace.", src: img("navy-light-puffer", 1) },
 ];
 
 export default function AboutPage() {
@@ -32,7 +32,7 @@ export default function AboutPage() {
       <div className="grid gap-3 md:grid-cols-2">
         {[
           { src: img("camel-wool-overcoat", 1), alt: "soomoo camel wool overcoat" },
-          { src: img("belted-wool-coat", 0), alt: "soomoo belted wool coat" },
+          { src: img("camel-wool-shacket", 0), alt: "soomoo camel wool shacket" },
         ].map((x, i) => (
           <div key={x.src} className="relative min-h-[360px] overflow-hidden rounded-[1.75rem] bg-sand md:min-h-[520px]">
             <Image src={x.src} alt={x.alt} fill preload={i === 0} sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
@@ -61,7 +61,7 @@ export default function AboutPage() {
       </section>
 
       <section className="pt-[clamp(48px,6vw,96px)]" aria-label="Shop">
-        <Banner href="/shop" src={HERO_IMAGES.snow} alt="Model in a white winter coat in a snowy forest" line1="See the" line2="collection." cta="Shop now" />
+        <Banner href="/shop" src={HERO_IMAGES.snow} alt="Man in an ivory overcoat" line1="See the" line2="collection." cta="Shop now" />
       </section>
     </div>
   );

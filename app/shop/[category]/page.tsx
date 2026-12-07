@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/shop/[category]">
     title: c.name,
     description: `Shop soomoo ${n}: ${c.note.toLowerCase()}. Free shipping over $150, free 30-day returns.`,
     path: `/shop/${c.slug}`,
-    keywords: [`shop ${n}`, `mens ${n}`, `womens ${n}`, ...KEYWORDS.shop],
+    keywords: [`shop ${n}`, `mens ${n}`, ...KEYWORDS.shop],
     image: c.image,
   });
 }
