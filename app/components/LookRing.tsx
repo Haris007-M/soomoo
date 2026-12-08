@@ -57,7 +57,8 @@ export default function LookRing() {
         // Middle model biggest; the two beside it ~80%, the next two ~50%, the back ones smallest.
         const scale = 0.4 + 0.6 * t ** 2.6;
         m.style.transform = `translate(-50%,-50%) translateX(${(Math.sin(a) * R).toFixed(1)}px) scale(${scale.toFixed(3)})`;
-        m.style.opacity = (0.18 + 0.82 * t ** 2.2).toFixed(3);
+        // Only the front look and its two neighbours show; the ones behind fade out completely.
+        m.style.opacity = ((0.18 + 0.82 * t ** 2.2) * Math.min(1, Math.max(0, (t - 0.5) / 0.25))).toFixed(3);
         m.style.filter = t > 0.97 ? "none" : `blur(${((1 - t) * 3.5).toFixed(2)}px) grayscale(${Math.round((1 - t) * 60)}%)`;
         m.style.zIndex = String(Math.round(t * 100));
       });

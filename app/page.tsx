@@ -20,12 +20,12 @@ export const metadata: Metadata = {
 const HOME_HERO = 1;
 
 const pick = (slug: string) => getProduct(slug) as Product;
-const BEST = ["camel-wool-shacket", "navy-light-puffer", "heavy-hoodie-rust", "leather-moto", "camel-wool-overcoat", "black-zip-hoodie", "field-bomber"];
+const BEST = ["camel-wool-shacket", "puffer-jacket", "heavy-hoodie-rust", "leather-moto", "camel-wool-overcoat", "black-zip-hoodie", "field-bomber"];
 // "Worn by you" mosaic: big, four small, big.
 const SOCIAL = [
   HERO_IMAGES.lb,
-  pick("navy-light-puffer").images[0],
-  pick("sherpa-denim-jacket").images[1],
+  pick("puffer-jacket").images[0],
+  pick("sherpa-lined-denim-jacket").images[1],
   pick("leather-flight-jacket").images[0],
   pick("black-zip-hoodie").images[1],
   pick("field-bomber").images[1],

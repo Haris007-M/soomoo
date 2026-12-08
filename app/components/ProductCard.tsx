@@ -24,6 +24,7 @@ export default function ProductCard({ product, sizes = "(min-width: 1024px) 25vw
               alt=""
               fill
               sizes={sizes}
+              loading="eager"
               className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
             />
           )}

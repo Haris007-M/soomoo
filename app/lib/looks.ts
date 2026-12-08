@@ -13,12 +13,11 @@ export type Look = {
 };
 
 export const LOOKS: Look[] = [
-  { name: "The Field Look", image: "/images/looks/look1.webp", w: 359, h: 920, product: "field-bomber", thumb: "50% 24%" },
-  { name: "The Everyday Look", image: "/images/looks/look2.webp", w: 318, h: 1000, product: "everyday-hoodie-grey", thumb: "50% 24%" },
-  { name: "The Hoodie Look", image: "/images/looks/look9.webp", w: 292, h: 699, product: "heavy-hoodie-rust", thumb: "50% 24%" },
-  { name: "The Weekend Look", image: "/images/looks/look4.webp", w: 361, h: 1000, product: "leather-moto", thumb: "50% 24%" },
-  { name: "The Varsity Look", image: "/images/looks/look10.webp", w: 237, h: 688, product: "leather-moto", thumb: "50% 24%" },
-  { name: "The Studio Look", image: "/images/looks/look7.webp", w: 429, h: 1000, product: "camel-wool-overcoat", thumb: "50% 24%" },
-  { name: "The Camel Coat Look", image: "/images/looks/look11.webp", w: 409, h: 949, product: "camel-wool-overcoat", thumb: "50% 24%", scale: 0.84 },
-  { name: "The Shacket Look", image: "/images/looks/look12.webp", w: 423, h: 945, product: "camel-wool-shacket", thumb: "50% 24%", scale: 0.84 },
+  { name: "The Fleece Look", image: "/images/looks/look01.webp", w: 282, h: 840, product: "utility-fleece-jacket", thumb: "50% 24%" },
+  { name: "The Bomber Look", image: "/images/looks/look02.webp", w: 281, h: 848, product: "classic-bomber-jacket", thumb: "50% 24%" },
+  { name: "The Puffer Look", image: "/images/looks/look03.webp", w: 281, h: 853, product: "puffer-jacket", thumb: "50% 24%" },
+  { name: "The Denim Look", image: "/images/looks/look04.webp", w: 282, h: 851, product: "sherpa-lined-denim-jacket", thumb: "50% 24%" },
+  { name: "The Stand Collar Look", image: "/images/looks/look05.webp", w: 285, h: 855, product: "stand-collar-bomber", thumb: "50% 24%" },
+  { name: "The Flight Look", image: "/images/looks/look06.webp", w: 286, h: 859, product: "leather-flight-jacket", thumb: "50% 24%" },
+  { name: "The Biker Look", image: "/images/looks/look07.webp", w: 275, h: 856, product: "leather-biker-racer-jacket", thumb: "50% 24%" },
 ];

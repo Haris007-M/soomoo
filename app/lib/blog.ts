@@ -43,7 +43,7 @@ export const POSTS: Post[] = [
         "Camel, charcoal, black and oat go with almost everything. If this is your only coat, start there and add colour with a hoodie or scarf instead.",
       ],
     ],
-    shop: ["camel-wool-overcoat", "camel-wool-shacket", "sherpa-denim-jacket"],
+    shop: ["camel-wool-overcoat", "camel-wool-shacket", "sherpa-lined-denim-jacket"],
   },
   {
     slug: "wool-coat-or-puffer",
@@ -52,7 +52,7 @@ export const POSTS: Post[] = [
     date: "2026-11-04",
     read: 3,
     tag: "Guides",
-    cover: ["navy-light-puffer", 0],
+    cover: ["puffer-jacket", 0],
     body: [
       [
         "How each keeps you warm",
@@ -71,7 +71,7 @@ export const POSTS: Post[] = [
         "If you can only have one, pick the one that suits your weather. If you can have two, a wool coat and a puffer cover almost every winter day.",
       ],
     ],
-    shop: ["cloud-puffer-black", "navy-light-puffer", "ivory-overcoat"],
+    shop: ["cloud-puffer-black", "puffer-jacket", "ivory-overcoat"],
   },
   {
     slug: "heavyweight-hoodie-guide",

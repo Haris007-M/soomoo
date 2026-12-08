@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/shop/[category]">
     description: `Shop soomoo ${n}: ${c.note.toLowerCase()}. Free shipping over $150, free 30-day returns.`,
     path: `/shop/${c.slug}`,
     keywords: [`shop ${n}`, `mens ${n}`, ...KEYWORDS.shop],
-    image: c.image,
+    image: c.header,
   });
 }
 
@@ -43,7 +43,7 @@ async function Category({ params }: { params: PageProps<"/shop/[category]">["par
   const c = CATEGORIES.find((x) => x.slug === category)!;
   return (
     <>
-      <ShopHeader title={c.name} count={byCategory(category).length} image={c.image} current={c.slug} />
+      <ShopHeader title={c.name} count={byCategory(category).length} image={c.header} current={c.slug} />
       <ShopGrid products={byCategory(category)} />
     </>
   );

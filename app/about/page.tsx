@@ -18,7 +18,7 @@ const img = (slug: string, i: number) => (getProduct(slug) as Product).images[i]
 const VALUES = [
   { title: "Better fabric", text: "Wool blends, heavy fleece, recycled fills.", src: img("heavy-hoodie-rust", 0) },
   { title: "Quiet design", text: "No logos shouting. Just good lines.", src: img("leather-flight-jacket", 1) },
-  { title: "Made to last", text: "Pieces you keep, not replace.", src: img("navy-light-puffer", 1) },
+  { title: "Made to last", text: "Pieces you keep, not replace.", src: img("puffer-jacket", 1) },
 ];
 
 export default function AboutPage() {

@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import ShopGrid from "../components/ShopGrid";
 import ShopHeader from "../components/ShopHeader";
 import { GridSkeleton } from "../components/Skeletons";
-import { HERO_IMAGES, PRODUCTS } from "../lib/products";
+import { PRODUCTS } from "../lib/products";
 import { KEYWORDS } from "../lib/site";
 import { pageMeta } from "../lib/seo";
 
@@ -17,7 +17,7 @@ export const metadata: Metadata = pageMeta({
 export default function ShopPage() {
   return (
     <div className="page-in mx-auto w-full max-w-[1400px] px-4 md:px-8">
-      <ShopHeader title="Shop" count={PRODUCTS.length} image={HERO_IMAGES.snow} />
+      <ShopHeader title="Shop" count={PRODUCTS.length} image="/images/looks/look07.webp" />
       {/* The grid reads ?for= from the URL, so it renders inside Suspense */}
       <Suspense fallback={<GridSkeleton />}>
         <ShopGrid products={PRODUCTS} />

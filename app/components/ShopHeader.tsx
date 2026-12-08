@@ -4,6 +4,7 @@ import { CATEGORIES } from "../lib/products";
 
 // Title and piece count on the left, a big photo on the right, category tabs below.
 export default function ShopHeader({ title, count, image, current }: { title: string; count: number; image: string; current?: string }) {
+  const local = image.startsWith("/"); // full product shots are shown whole, not cropped
   const tabs = [{ slug: "", name: "All" }, ...CATEGORIES];
   return (
     <div className="pt-[110px]">
@@ -14,8 +15,8 @@ export default function ShopHeader({ title, count, image, current }: { title: st
             {count} {count === 1 ? "piece" : "pieces"}
           </p>
         </div>
-        <div className="relative min-h-[260px] overflow-hidden rounded-[1.75rem] bg-sand">
-          <Image src={image} alt="" fill preload sizes="(min-width: 768px) 55vw, 100vw" className="object-cover object-[50%_30%]" />
+        <div className={`relative overflow-hidden rounded-[1.75rem] ${local ? "min-h-[320px] bg-sand " : "min-h-[260px] bg-sand"}`}>
+          <Image src={image} alt="" fill preload sizes="(min-width: 768px) 55vw, 100vw" className={local ? "object-contain py-3" : "object-cover object-[50%_30%]"} />
         </div>
       </div>
       <nav aria-label="Categories" className="mb-[22px] mt-[26px] flex flex-wrap gap-2">

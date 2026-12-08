@@ -192,7 +192,7 @@ export function HeroDuo({ preload }: HeroProps) {
 
 /* 5 — Lineup: "Try the look" row of models, the chosen one comes forward. */
 export function HeroLineup({ preload }: HeroProps) {
-  const picks = ["heavy-hoodie-rust", "camel-wool-shacket", "camel-wool-overcoat", "navy-light-puffer", "leather-moto"];
+  const picks = ["heavy-hoodie-rust", "camel-wool-shacket", "camel-wool-overcoat", "puffer-jacket", "leather-moto"];
   const items = picks.map((slug) => {
     const p = PRODUCTS.find((x) => x.slug === slug)!;
     return { slug, name: p.name, price: formatPrice(p.price), image: p.images[0] };
