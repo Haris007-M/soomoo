@@ -20,4 +20,5 @@ export const LOOKS: Look[] = [
   { name: "The Stand Collar Look", image: "/images/looks/look05.webp", w: 285, h: 855, product: "stand-collar-bomber", thumb: "50% 24%" },
   { name: "The Flight Look", image: "/images/looks/look06.webp", w: 286, h: 859, product: "leather-flight-jacket", thumb: "50% 24%" },
   { name: "The Biker Look", image: "/images/looks/look07.webp", w: 275, h: 856, product: "leather-biker-racer-jacket", thumb: "50% 24%" },
+  { name: "The Varsity Look", image: "/images/looks/look08.webp", w: 370, h: 1177, product: "varsity-jacket", thumb: "50% 24%" },
 ];

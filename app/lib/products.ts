@@ -163,6 +163,18 @@ export const PRODUCTS: Product[] = [
     details: ["Leather", "Racer collar", "Zip pockets"],
   },
   {
+    slug: "varsity-jacket",
+    name: "Varsity Jacket",
+    category: "jackets",
+    gender: "men",
+    price: 130,
+    colors: [{ name: "Sky blue", hex: "#7aa5d6" }],
+    sizes: ["S", "M", "L", "XL"],
+    images: ["/images/products/varsity-jacket-1.jpg", "/images/products/varsity-jacket-2.jpg", "/images/products/varsity-jacket-3.jpg"],
+    description: "A classic varsity jacket in soft fleece with contrast sleeves, snap front and embroidered chest numbers.",
+    details: ["Cotton fleece", "Snap front", "Ribbed collar, cuffs and hem", "Embroidered chest"],
+  },
+  {
     slug: "cloud-puffer-black",
     name: "Cloud Puffer",
     category: "jackets",
