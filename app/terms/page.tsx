@@ -27,7 +27,7 @@ export default function TermsPage() {
           {
             id: "prices-payment",
             title: "Prices & payment",
-            body: <p>Prices are shown in US dollars and include any taxes stated at checkout. Shipping costs are shown before you pay. Payment is taken when you place your order.</p>,
+            body: <p>Prices are shown in Pakistani rupees (PKR) and include any taxes stated on the order. Shipping costs are shown in your bag before you order. We confirm your order and the payment method with you on WhatsApp.</p>,
           },
           {
             id: "delivery",

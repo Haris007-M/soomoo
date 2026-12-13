@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import { cart } from "../lib/cart";
+import { track } from "../lib/track";
+import { BRAND } from "../lib/brand";
 import { formatPrice, type Product } from "../lib/products";
 
 export default function ProductBuy({ product }: { product: Product }) {
@@ -17,6 +19,7 @@ export default function ProductBuy({ product }: { product: Product }) {
       return;
     }
     cart.add({ slug: product.slug, color, size });
+    track("add_to_bag", { product: product.slug });
     setAdded(true);
   };
 
@@ -71,9 +74,10 @@ export default function ProductBuy({ product }: { product: Product }) {
         <button
           type="button"
           onClick={add}
-          className="flex h-[52px] w-full items-center justify-between rounded-full bg-ink px-[26px] text-[0.95rem] text-white"
+          disabled={product.inStock === false}
+          className="flex h-[52px] w-full items-center justify-between rounded-full bg-ink px-[26px] text-[0.95rem] text-white disabled:opacity-50"
         >
-          {added ? "Added to bag" : "Add to bag"} <span aria-hidden="true">{added ? "✓" : "→"}</span>
+          {product.inStock === false ? "Sold out" : added ? "Added to bag" : "Add to bag"} <span aria-hidden="true">{added ? "✓" : "→"}</span>
         </button>
         <p className="min-h-[1.2em] pt-2 text-sm text-[#a2412f]" aria-live="polite">
           {needSize && !size ? "Choose a size first." : added ? <Link href="/bag" className="text-ink underline">View bag</Link> : null}
@@ -88,7 +92,7 @@ export default function ProductBuy({ product }: { product: Product }) {
             ))}
           </ul>
         </Acc>
-        <Acc title="Shipping & returns">Free shipping over $150. Free returns within 30 days.</Acc>
+        <Acc title="Shipping & returns">Free shipping over {formatPrice(BRAND.store.freeShippingOver)}. Free returns within {BRAND.store.returnDays} days.</Acc>
         <Acc title="Size & fit">True to size. Size up for a looser fit over knitwear.</Acc>
       </div>
     </div>

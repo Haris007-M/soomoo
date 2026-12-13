@@ -8,17 +8,18 @@ import { ProductSkeleton } from "../../components/Skeletons";
 import ProductCard from "../../components/ProductCard";
 import { SectionHead } from "../../components/Sections";
 import JsonLd from "../../components/JsonLd";
-import { PRODUCTS, getProduct } from "../../lib/products";
+import { bySlug, getProducts } from "../../lib/catalog";
 import { KEYWORDS, SITE_NAME, SITE_URL } from "../../lib/site";
 import { pageMeta } from "../../lib/seo";
+import { BRAND } from "../../lib/brand";
 
-export function generateStaticParams() {
-  return PRODUCTS.map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  return (await getProducts()).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/product/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const p = getProduct(slug);
+  const p = bySlug(await getProducts(), slug);
   return p
     ? pageMeta({ title: p.name, description: p.description, path: `/product/${p.slug}`, keywords: [p.name.toLowerCase(), `buy ${p.name.toLowerCase()}`, p.category, ...KEYWORDS.product], image: p.images[0] })
     : { title: "Not found" };
@@ -37,7 +38,8 @@ export default function ProductPage({ params }: PageProps<"/product/[slug]">) {
 
 async function ProductDetails({ params }: { params: PageProps<"/product/[slug]">["params"] }) {
   const { slug } = await params;
-  const product = getProduct(slug);
+  const PRODUCTS = await getProducts();
+  const product = bySlug(PRODUCTS, slug);
   if (!product) notFound();
   // Same category first, then the rest, four in all.
   const related = PRODUCTS.filter((p) => p.slug !== product.slug && p.category === product.category)
@@ -57,7 +59,7 @@ async function ProductDetails({ params }: { params: PageProps<"/product/[slug]">
         offers: {
           "@type": "Offer",
           price: product.price,
-          priceCurrency: "USD",
+          priceCurrency: BRAND.store.code,
           availability: "https://schema.org/InStock",
           itemCondition: "https://schema.org/NewCondition",
           url: `${SITE_URL}/product/${product.slug}`,

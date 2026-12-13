@@ -6,8 +6,12 @@ import Rail from "./components/Rail";
 import Newsletter from "./components/Newsletter";
 import { Banner, PhotoTile, SectionHead } from "./components/Sections";
 import { HEROES } from "./components/heroes/Heroes";
-import { CATEGORIES, HERO_IMAGES, PRODUCTS, getProduct, type Product } from "./lib/products";
+import AdBanner from "./components/AdBanner";
+import { bySlug, getProducts } from "./lib/catalog";
+import { CATEGORIES, HERO_IMAGES, getProduct, type Product } from "./lib/products";
 import { KEYWORDS, SITE_DESCRIPTION, SITE_NAME } from "./lib/site";
+import { BRAND } from "./lib/brand";
+import { formatPrice } from "./lib/money";
 
 export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
@@ -19,17 +23,8 @@ export const metadata: Metadata = {
 // Which hero the home page uses (1–5). Compare them all at /heroes.
 const HOME_HERO = 1;
 
-const pick = (slug: string) => getProduct(slug) as Product;
+// Curated lists use slugs. The live catalogue decides what is actually shown.
 const BEST = ["camel-wool-shacket", "puffer-jacket", "heavy-hoodie-rust", "leather-moto", "camel-wool-overcoat", "black-zip-hoodie", "field-bomber"];
-// "Worn by you" mosaic: big, four small, big.
-const SOCIAL = [
-  HERO_IMAGES.lb,
-  pick("puffer-jacket").images[0],
-  pick("sherpa-lined-denim-jacket").images[1],
-  pick("leather-flight-jacket").images[0],
-  pick("black-zip-hoodie").images[1],
-  pick("field-bomber").images[1],
-];
 
 const SOCIAL_ALTS = [
   "Man in an olive bomber jacket",
@@ -40,28 +35,42 @@ const SOCIAL_ALTS = [
   "Man in an olive field bomber jacket",
 ];
 
-// "Shop by style": one photo per style, linking to the matching category.
-const STYLES = [
-  { label: "Puffer", href: "/shop/jackets", src: pick("cloud-puffer-black").images[1] },
-  { label: "Bomber", href: "/shop/jackets", src: pick("field-bomber").images[0] },
-  { label: "Denim", href: "/shop/jackets", src: "/images/products/style-denim.jpg" },
-  { label: "Leather Jacket", href: "/shop/jackets", src: pick("leather-moto").images[0] },
-  { label: "Wool Coat", href: "/shop/coats", src: pick("camel-wool-overcoat").images[0] },
-  { label: "Hoodie", href: "/shop/hoodies", src: pick("everyday-hoodie-grey").images[1] },
-];
-
 const SERVICES = [
-  { title: "Free shipping", note: "Orders over $150", icon: <path d="M3 8h13v11H3zM16 12h5l4 4v3h-9z M10 20.5a2 2 0 1 1-4 0a2 2 0 1 1 4 0 M22 20.5a2 2 0 1 1-4 0a2 2 0 1 1 4 0" /> },
-  { title: "30-day returns", note: "Free and easy", icon: <path d="M6 11a9 9 0 1 1 1 9 M6 5v6h6" /> },
-  { title: "Secure checkout", note: "Cards and wallets", icon: <path d="M8 12h12a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3z M9 12V9a5 5 0 0 1 10 0v3" /> },
+  { title: "Free shipping", note: `Orders over ${formatPrice(BRAND.store.freeShippingOver)}`, icon: <path d="M3 8h13v11H3zM16 12h5l4 4v3h-9z M10 20.5a2 2 0 1 1-4 0a2 2 0 1 1 4 0 M22 20.5a2 2 0 1 1-4 0a2 2 0 1 1 4 0" /> },
+  { title: `${BRAND.store.returnDays}-day returns`, note: "Free and easy", icon: <path d="M6 11a9 9 0 1 1 1 9 M6 5v6h6" /> },
+  { title: "Order on WhatsApp", note: "Confirmed by chat", icon: <path d="M8 12h12a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3z M9 12V9a5 5 0 0 1 10 0v3" /> },
   { title: "Made to last", note: "Better fabric, fewer pieces", icon: <path d="M14 3l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" /> },
 ];
 
 const sec = "mx-auto w-full max-w-[1400px] px-4 pt-[clamp(48px,6vw,96px)] md:px-8";
 
-export default function Home() {
+export default async function Home() {
   const Hero = HEROES.find((h) => h.id === HOME_HERO)!.Component;
-  const newIn = PRODUCTS.filter((p) => p.isNew).slice(0, 4);
+  const products = await getProducts();
+  const newIn = products.filter((p) => p.isNew).slice(0, 4);
+  // Pieces for photos and curated rows. If a slug was removed or hidden in the admin, the starter photo is used for pictures only.
+  const pick = (slug: string) => (bySlug(products, slug) ?? getProduct(slug)) as Product;
+  const img = (slug: string, i: number) => {
+    const p = pick(slug);
+    return p.images[i] ?? p.images[0];
+  };
+  const best = BEST.map((s) => bySlug(products, s)).filter((p): p is Product => !!p);
+  const SOCIAL = [
+    HERO_IMAGES.lb,
+    img("puffer-jacket", 0),
+    img("sherpa-lined-denim-jacket", 1),
+    img("leather-flight-jacket", 0),
+    img("black-zip-hoodie", 1),
+    img("field-bomber", 1),
+  ];
+  const STYLES = [
+    { label: "Puffer", href: "/shop/jackets", src: img("cloud-puffer-black", 1) },
+    { label: "Bomber", href: "/shop/jackets", src: img("field-bomber", 0) },
+    { label: "Denim", href: "/shop/jackets", src: "/images/products/style-denim.jpg" },
+    { label: "Leather Jacket", href: "/shop/jackets", src: img("leather-moto", 0) },
+    { label: "Wool Coat", href: "/shop/coats", src: img("camel-wool-overcoat", 0) },
+    { label: "Hoodie", href: "/shop/hoodies", src: img("everyday-hoodie-grey", 1) },
+  ];
 
   return (
     <>
@@ -73,7 +82,7 @@ export default function Home() {
           <h2 className="font-serif text-[clamp(3rem,6vw,5.5rem)] leading-[0.9] tracking-[-0.02em]">Try the Look.</h2>
           <p className="max-w-[22em] text-muted">Drag, scroll or tap to turn the lineup. The look at the front is yours to shop.</p>
         </div>
-        <LookRing />
+        <LookRing products={products} />
         <p className="mt-5 text-sm text-muted">Sample products and prices. Photos are Unsplash placeholders until the soomoo shoot.</p>
       </section>
 
@@ -104,6 +113,9 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Promo banner managed in the admin (shows only when one is live) */}
+      <AdBanner placement="home_banner" className="pt-[clamp(48px,6vw,96px)]" />
+
       {/* New in */}
       <section className={sec} aria-label="New arrivals">
         <SectionHead title="New in" href="/shop" link="View all" />
@@ -123,8 +135,8 @@ export default function Home() {
       <section className={sec} aria-label="Menswear">
         <div className="grid grid-cols-2 gap-2 sm:gap-3">
           {[
-            { label: "Coats", href: "/shop/coats", src: pick("camel-wool-overcoat").images[0] },
-            { label: "Jackets", href: "/shop/jackets", src: pick("leather-moto").images[0] },
+            { label: "Coats", href: "/shop/coats", src: img("camel-wool-overcoat", 0) },
+            { label: "Jackets", href: "/shop/jackets", src: img("leather-moto", 0) },
           ].map((d) => (
             <Link key={d.label} href={d.href}>
               <PhotoTile src={d.src} alt={`${d.label}: shop the edit`} sizes="50vw" className="aspect-[4/5]">
@@ -141,8 +153,8 @@ export default function Home() {
       {/* Best sellers */}
       <section className={sec} aria-label="Best sellers">
         <Rail title="Best sellers">
-          {BEST.map((s) => (
-            <ProductCard key={s} product={pick(s)} sizes="(min-width: 1024px) 25vw, 45vw" />
+          {best.map((p) => (
+            <ProductCard key={p.slug} product={p} sizes="(min-width: 1024px) 25vw, 45vw" />
           ))}
         </Rail>
       </section>
@@ -181,7 +193,7 @@ export default function Home() {
 
       {/* Newsletter */}
       <section className={sec} aria-label="Newsletter">
-        <Newsletter image={pick("camel-wool-shacket").images[1]} alt="Man in a beige overcoat on a city street" />
+        <Newsletter image={img("camel-wool-shacket", 1)} alt="Man in a beige overcoat on a city street" />
       </section>
     </>
   );

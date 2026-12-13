@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import LookLineup from "../LookLineup";
 import { BRAND } from "../../lib/brand";
-import { HERO_IMAGES, PRODUCTS, formatPrice, getProduct, type Product } from "../../lib/products";
+import { bySlug, getProducts } from "../../lib/catalog";
+import { HERO_IMAGES, formatPrice, getProduct, type Product } from "../../lib/products";
 
 // Five hero options to choose from. Preview them all at /heroes.
 
@@ -22,8 +23,8 @@ function PrimaryCta({ href = "/shop", children }: { href?: string; children: Rea
 }
 
 /* 1 — Editorial portrait (MORÉ style): serif headline on a warm card, portrait melting into it, leaf shadow. */
-export function HeroEditorial({ preload }: HeroProps) {
-  const featured = getProduct("cloud-puffer-black") as Product;
+export async function HeroEditorial({ preload }: HeroProps) {
+  const featured = (bySlug(await getProducts(), "cloud-puffer-black") ?? getProduct("cloud-puffer-black")) as Product;
   return (
     <section className="mx-auto w-full max-w-[1400px] px-4 pt-24 md:px-8 md:pt-28">
       <div className="relative grid overflow-hidden rounded-[2rem] bg-[linear-gradient(105deg,#ede8e0_0%,#e7e1d8_60%,#e2dbd1_100%)] md:min-h-[min(calc(100svh-8rem),760px)] md:grid-cols-[0.95fr_1.05fr]">
@@ -67,7 +68,7 @@ export function HeroEditorial({ preload }: HeroProps) {
   );
 }
 
-function LeafShadow() {
+export function LeafShadow() {
   return (
     <svg
       viewBox="0 0 400 400"
@@ -122,7 +123,9 @@ export function HeroTypography({ preload }: HeroProps) {
 }
 
 /* 3 — Full-bleed: one big photo, text on top. Shows the glass navbar best. */
-export function HeroFullBleed({ preload }: HeroProps) {
+export async function HeroFullBleed({ preload }: HeroProps) {
+  const products = await getProducts();
+  const feat = products[1] ?? products[0];
   return (
     <section className="relative h-svh min-h-[640px] w-full overflow-hidden bg-ink">
       <Image src={HERO_IMAGES.snow} alt="Man in an ivory overcoat" fill preload={preload} sizes="100vw" className="object-cover" />
@@ -146,11 +149,11 @@ export function HeroFullBleed({ preload }: HeroProps) {
         </div>
         <Link href="/shop/coats" className="glass hidden w-64 items-center gap-3 rounded-3xl p-2 pr-4 md:flex">
           <span className="relative h-16 w-14 overflow-hidden rounded-2xl">
-            <Image src={PRODUCTS[1].images[0]} alt="" fill sizes="56px" className="object-cover" />
+            {feat?.images[0] && <Image src={feat.images[0]} alt="" fill sizes="56px" className="object-cover" />}
           </span>
           <span>
             <span className="block text-xs text-ink/70">New in coats</span>
-            <span className="block text-sm font-medium">{PRODUCTS[1].name}</span>
+            <span className="block text-sm font-medium">{feat?.name}</span>
           </span>
         </Link>
       </div>
@@ -191,11 +194,12 @@ export function HeroDuo({ preload }: HeroProps) {
 }
 
 /* 5 — Lineup: "Try the look" row of models, the chosen one comes forward. */
-export function HeroLineup({ preload }: HeroProps) {
+export async function HeroLineup({ preload }: HeroProps) {
+  const products = await getProducts();
   const picks = ["heavy-hoodie-rust", "camel-wool-shacket", "camel-wool-overcoat", "puffer-jacket", "leather-moto"];
-  const items = picks.map((slug) => {
-    const p = PRODUCTS.find((x) => x.slug === slug)!;
-    return { slug, name: p.name, price: formatPrice(p.price), image: p.images[0] };
+  const items = picks.flatMap((slug) => {
+    const p = bySlug(products, slug);
+    return p?.images[0] ? [{ slug, name: p.name, price: formatPrice(p.price), image: p.images[0] }] : [];
   });
   return (
     <section className="mx-auto w-full max-w-[1400px] px-4 pb-6 pt-28 md:px-8 md:pt-32">
@@ -205,7 +209,7 @@ export function HeroLineup({ preload }: HeroProps) {
         </h1>
         <p className="max-w-xs text-muted">Pick a look to bring it forward. Every piece is shoppable.</p>
       </div>
-      <LookLineup items={items} start={2} autoplay preload={preload} className="h-[58svh] min-h-[400px]" />
+      <LookLineup items={items} start={Math.min(2, Math.max(items.length - 1, 0))} autoplay preload={preload} className="h-[58svh] min-h-[400px]" />
     </section>
   );
 }

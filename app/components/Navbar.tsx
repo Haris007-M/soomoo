@@ -251,7 +251,7 @@ export default function Navbar() {
 
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 md:px-8 md:pt-5">
+    <header className="fixed inset-x-0 top-[var(--bar-h,0px)] z-50 px-4 pt-4 md:px-8 md:pt-5">
       <div className="mx-auto flex max-w-[1400px] items-center justify-between">
         <Link
           href="/"

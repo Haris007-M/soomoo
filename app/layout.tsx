@@ -4,6 +4,9 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import JsonLd from "./components/JsonLd";
 import WhatsAppChat from "./components/WhatsAppChat";
+import ShopFrame from "./components/ShopFrame";
+import Tracker from "./components/Tracker";
+import { loadAnnouncements } from "./components/AnnouncementBar";
 import { BRAND } from "./lib/brand";
 import { sans, serif } from "./lib/fonts";
 import { KEYWORDS, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./lib/site";
@@ -33,15 +36,16 @@ const siteLd = {
   ],
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const { barHeight, bar, popup } = await loadAnnouncements();
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${sans.variable} ${serif.variable} h-full antialiased`} style={brandVars}>
-      <body className="flex min-h-full flex-col">
+      {/* suppressHydrationWarning: browser extensions (for example ColorZilla) add attributes to <body> before React loads */}
+      <body className="flex min-h-full flex-col" suppressHydrationWarning>
         <JsonLd data={siteLd} />
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
-        <WhatsAppChat />
+        <ShopFrame barHeight={barHeight} bar={bar} popup={popup} navbar={<Navbar />} footer={<Footer />} chat={<WhatsAppChat />} tracker={<Tracker />}>
+          {children}
+        </ShopFrame>
       </body>
     </html>
   );

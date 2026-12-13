@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import ShopGrid from "../../components/ShopGrid";
 import ShopHeader from "../../components/ShopHeader";
 import { GridSkeleton } from "../../components/Skeletons";
-import { CATEGORIES, byCategory, isCategory } from "../../lib/products";
+import { getProducts, inCategory } from "../../lib/catalog";
+import { CATEGORIES, formatPrice, isCategory } from "../../lib/products";
+import { BRAND } from "../../lib/brand";
 import { KEYWORDS } from "../../lib/site";
 import { pageMeta } from "../../lib/seo";
 
@@ -19,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/shop/[category]">
   const n = c.name.toLowerCase();
   return pageMeta({
     title: c.name,
-    description: `Shop soomoo ${n}: ${c.note.toLowerCase()}. Free shipping over $150, free 30-day returns.`,
+    description: `Shop soomoo ${n}: ${c.note.toLowerCase()}. Free shipping over ${formatPrice(BRAND.store.freeShippingOver)}, free ${BRAND.store.returnDays}-day returns.`,
     path: `/shop/${c.slug}`,
     keywords: [`shop ${n}`, `mens ${n}`, ...KEYWORDS.shop],
     image: c.header,
@@ -41,10 +43,11 @@ async function Category({ params }: { params: PageProps<"/shop/[category]">["par
   const { category } = await params;
   if (!isCategory(category)) notFound();
   const c = CATEGORIES.find((x) => x.slug === category)!;
+  const list = inCategory(await getProducts(), category);
   return (
     <>
-      <ShopHeader title={c.name} count={byCategory(category).length} image={c.header} current={c.slug} />
-      <ShopGrid products={byCategory(category)} />
+      <ShopHeader title={c.name} count={list.length} image={c.header} current={c.slug} />
+      <ShopGrid products={list} />
     </>
   );
 }

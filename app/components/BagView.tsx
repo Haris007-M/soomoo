@@ -2,29 +2,125 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
-import { BRAND } from "../lib/brand";
+import { useEffect, useRef, useState, useSyncExternalStore, useTransition } from "react";
+import { checkCoupon, placeOrder } from "../bag/actions";
 import { cart, useCart } from "../lib/cart";
-import { formatPrice, getProduct } from "../lib/products";
+import { shippingFor } from "../lib/money";
+import { CODE_KEY } from "../lib/track";
+import { bySlug, formatPrice, type Product } from "../lib/products";
 
-const FREE_OVER = 150;
-const SHIPPING = 12;
+type Done = { orderNo: number | null; saved: boolean; total: number; waUrl: string };
 
-export default function BagView() {
+const noSub = () => () => {};
+
+export default function BagView({ products, channelUrl }: { products: Product[]; channelUrl?: string }) {
   const items = useCart();
-  const [waUrl, setWaUrl] = useState("");
+  // A code from a shared link (for example in the WhatsApp channel) is filled in and applied for the customer.
+  const saved = useSyncExternalStore(noSub, () => localStorage.getItem(CODE_KEY) ?? "", () => "");
+  const [typed, setTyped] = useState<string | null>(null);
+  const coupon = typed ?? saved;
+  const autoTried = useRef(false);
+  const [applied, setApplied] = useState<{ code: string; discount: number } | null>(null);
+  const [couponMsg, setCouponMsg] = useState("");
+  const [error, setError] = useState("");
+  const [done, setDone] = useState<Done | null>(null);
+  const [pending, start] = useTransition();
+
   const rows = items.flatMap((i) => {
-    const p = getProduct(i.slug);
+    const p = bySlug(products, i.slug);
     return p ? [{ ...i, p }] : [];
   });
   const subtotal = rows.reduce((n, r) => n + r.p.price * r.qty, 0);
-  const ship = subtotal >= FREE_OVER ? 0 : SHIPPING;
+  const discount = applied ? Math.min(applied.discount, subtotal) : 0;
+  const ship = shippingFor(subtotal);
+  const total = subtotal - discount + ship;
+  const soldOut = rows.filter((r) => r.p.inStock === false);
+
+  const applyCoupon = () =>
+    start(async () => {
+      const r = await checkCoupon(coupon, subtotal);
+      setCouponMsg(r.message);
+      setApplied(r.valid ? { code: coupon.trim().toUpperCase(), discount: r.discount } : null);
+    });
+
+  useEffect(() => {
+    if (saved && typed === null && subtotal > 0 && !autoTried.current) {
+      autoTried.current = true;
+      applyCoupon();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [saved, typed, subtotal]);
+
+  // If the bag changes after a code was applied, check the code again so the discount always matches the bag.
+  const appliedCode = applied?.code;
+  useEffect(() => {
+    if (!appliedCode) return;
+    let live = true;
+    checkCoupon(appliedCode, subtotal).then((r) => {
+      if (!live) return;
+      setApplied(r.valid ? { code: appliedCode, discount: r.discount } : null);
+      setCouponMsg(r.message);
+    });
+    return () => {
+      live = false;
+    };
+  }, [appliedCode, subtotal]);
+
+  const submit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setError("");
+    const f = new FormData(e.currentTarget);
+    const v = (k: string) => String(f.get(k) ?? "").trim();
+    // Open the tab now (inside the tap) so phones don't block it; it is pointed at WhatsApp once the order is saved.
+    const tab = window.open("", "_blank");
+    start(async () => {
+      const r = await placeOrder({
+        name: v("name"),
+        phone: v("phone"),
+        city: v("city"),
+        address: v("address"),
+        coupon: applied?.code,
+        source: sessionStorage.getItem("soomoo-src") ?? undefined,
+        lines: rows.map((x) => ({ slug: x.slug, color: x.color, size: x.size, qty: x.qty })),
+      });
+      if (!r.ok) {
+        tab?.close();
+        setError(r.error);
+        return;
+      }
+      if (tab) tab.location.href = r.waUrl;
+      setDone({ orderNo: r.orderNo, saved: r.saved, total: r.total, waUrl: r.waUrl });
+      localStorage.removeItem(CODE_KEY);
+      cart.clear();
+    });
+  };
+
+  if (done) {
+    return (
+      <div className="mx-auto max-w-xl rounded-[1.75rem] border border-line bg-white/60 p-8 text-center">
+        <h2 className="font-serif text-[clamp(2.2rem,4vw,3.4rem)] leading-[0.95]">{done.orderNo ? `Order #${done.orderNo}` : "Almost done."}</h2>
+        <p className="mt-3 text-muted">
+          Your order is written and waiting in WhatsApp. <b className="font-medium text-ink">Press Send there to place it.</b> We confirm on the same chat.
+        </p>
+        <p className="mt-2 tabular-nums">Total {formatPrice(done.total)}</p>
+        <a href={done.waUrl} target="_blank" rel="noopener" className="mt-6 inline-flex h-[52px] items-center gap-3 rounded-full bg-[#25D366] px-[26px] text-[0.95rem] font-medium text-[#06361a]">
+          Open WhatsApp <span aria-hidden="true">→</span>
+        </a>
+        <p className="mt-4">
+          <Link href="/shop" className="text-sm underline">
+            Keep shopping
+          </Link>
+        </p>
+      </div>
+    );
+  }
 
   if (rows.length === 0) {
+    const pic = products.find((p) => p.images[0])?.images[0];
     return (
       <div className="grid items-center gap-6 md:grid-cols-2">
         <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-sand">
-          <Image src={getProduct("black-zip-hoodie")!.images[0]} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+          {pic && <Image src={pic} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />}
         </div>
         <div>
           <h2 className="font-serif text-[clamp(2.4rem,4.4vw,4rem)] leading-[0.95]">Your bag is empty.</h2>
@@ -48,7 +144,7 @@ export default function BagView() {
               className="grid grid-cols-[76px_minmax(0,1fr)_auto] items-center gap-4 rounded-3xl border border-line bg-white/55 p-3 md:grid-cols-[96px_minmax(0,1fr)_auto]"
             >
               <Link href={`/product/${r.slug}`} className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-sand">
-                <Image src={r.p.images[0]} alt={r.p.name} fill sizes="96px" className="object-cover" />
+                {r.p.images[0] && <Image src={r.p.images[0]} alt={r.p.name} fill sizes="96px" className="object-cover" />}
               </Link>
               <div>
                 <Link href={`/product/${r.slug}`} className="font-medium">
@@ -57,13 +153,14 @@ export default function BagView() {
                 <p className="text-sm text-muted">
                   {r.color} · {r.size}
                 </p>
+                {r.p.inStock === false && <p className="text-sm text-[#a2412f]">Sold out. Remove it to order.</p>}
                 <div className="mt-2 flex items-center">
                   <span className="inline-flex items-center gap-1 rounded-full border border-line">
                     <button type="button" aria-label="One less" onClick={() => cart.setQty(key, Math.max(1, r.qty - 1))} className="h-9 w-9 rounded-full">
                       −
                     </button>
                     <span className="tabular-nums">{r.qty}</span>
-                    <button type="button" aria-label="One more" onClick={() => cart.setQty(key, r.qty + 1)} className="h-9 w-9 rounded-full">
+                    <button type="button" aria-label="One more" onClick={() => cart.setQty(key, Math.min(20, r.qty + 1))} className="h-9 w-9 rounded-full">
                       +
                     </button>
                   </span>
@@ -82,42 +179,53 @@ export default function BagView() {
           <span>Subtotal</span>
           <span className="tabular-nums">{formatPrice(subtotal)}</span>
         </div>
+        {discount > 0 && (
+          <div className="flex justify-between text-[#2f6b3f]">
+            <span>Discount ({applied?.code})</span>
+            <span className="tabular-nums">−{formatPrice(discount)}</span>
+          </div>
+        )}
         <div className="flex justify-between">
           <span>Shipping</span>
           <span className="tabular-nums">{ship ? formatPrice(ship) : "Free"}</span>
         </div>
         <div className="flex justify-between border-t border-line pt-3 font-medium">
           <span>Total</span>
-          <span className="tabular-nums">{formatPrice(subtotal + ship)}</span>
+          <span className="tabular-nums">{formatPrice(total)}</span>
         </div>
-        <form
-          className="grid gap-2.5 border-t border-line pt-4"
-          onSubmit={(e) => {
-            e.preventDefault();
-            const f = new FormData(e.currentTarget);
-            const v = (k: string) => String(f.get(k) ?? "").trim();
-            const lines = rows.map(
-              (r, n) => `${n + 1}. ${r.p.name} (${r.color}, ${r.size}) x ${r.qty} = ${formatPrice(r.p.price * r.qty)}`,
-            );
-            const text = [
-              "New order from the soomoo website",
-              "",
-              ...lines,
-              "",
-              `Subtotal: ${formatPrice(subtotal)}`,
-              `Shipping: ${ship ? formatPrice(ship) : "Free"}`,
-              `Total: ${formatPrice(subtotal + ship)}`,
-              "",
-              `Name: ${v("name")}`,
-              `Phone: ${v("phone")}`,
-              `City: ${v("city")}`,
-              `Address: ${v("address")}`,
-            ].join("\n");
-            const url = `https://wa.me/${BRAND.store.whatsapp}?text=${encodeURIComponent(text)}`;
-            setWaUrl(url);
-            window.open(url, "_blank", "noopener");
-          }}
-        >
+
+        <div className="grid gap-1.5 border-t border-line pt-4">
+          <div className="flex gap-2">
+            <input
+              value={coupon}
+              onChange={(e) => {
+                setTyped(e.target.value.toUpperCase());
+                setApplied(null);
+                setCouponMsg("");
+              }}
+              placeholder="Discount code"
+              aria-label="Discount code"
+              maxLength={40}
+              className="h-12 min-w-0 flex-1 rounded-full border border-line bg-white/70 px-5 text-base uppercase outline-none focus:border-ink"
+            />
+            <button type="button" onClick={applyCoupon} disabled={pending || !coupon.trim()} className="h-12 rounded-full border border-ink px-5 text-[0.9rem] disabled:opacity-40">
+              Apply
+            </button>
+          </div>
+          <p className={`min-h-[1.2em] text-sm ${applied ? "text-[#2f6b3f]" : "text-[#a2412f]"}`} aria-live="polite">
+            {couponMsg}
+          </p>
+          {channelUrl && !applied && (
+            <p className="text-sm text-muted">
+              Need a code?{" "}
+              <a href={channelUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+                Get one on our WhatsApp channel
+              </a>
+            </p>
+          )}
+        </div>
+
+        <form className="grid gap-2.5 border-t border-line pt-4" onSubmit={submit}>
           <p className="font-medium">Your details</p>
           {[
             { name: "name", label: "Full name", type: "text", auto: "name" },
@@ -144,14 +252,16 @@ export default function BagView() {
             aria-label="Full address"
             className="rounded-3xl border border-line bg-white/70 px-5 py-3 text-base outline-none focus:border-ink"
           />
-          <button type="submit" className="flex h-[52px] items-center justify-between rounded-full bg-[#25D366] px-[26px] text-[0.95rem] font-medium text-[#06361a]">
-            Order on WhatsApp <span aria-hidden="true">→</span>
+          <button
+            type="submit"
+            disabled={pending || soldOut.length > 0}
+            className="flex h-[52px] items-center justify-between rounded-full bg-[#25D366] px-[26px] text-[0.95rem] font-medium text-[#06361a] disabled:opacity-50"
+          >
+            {pending ? "Placing your order…" : "Order on WhatsApp"} <span aria-hidden="true">→</span>
           </button>
-          {waUrl && (
-            <a href={waUrl} target="_blank" rel="noopener" className="text-sm underline">
-              WhatsApp didn’t open? Tap here
-            </a>
-          )}
+          <p className="min-h-[1.2em] text-sm text-[#a2412f]" role="alert">
+            {error}
+          </p>
           <small className="text-muted">Your order opens in WhatsApp already written. Press Send there to place it. We confirm on the same number.</small>
         </form>
       </aside>

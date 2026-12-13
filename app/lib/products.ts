@@ -1,6 +1,8 @@
-import { BRAND } from "./brand";
-// Placeholder catalogue. Photos are free Unsplash images used until the soomoo
-// shoot is ready (see docs/image-prompts.md). Names, prices and copy are temporary.
+import { formatPrice } from "./money";
+// STARTER catalogue. When Supabase is connected the shop reads products from the database
+// (see catalog.ts); this list is the fallback and the seed the admin can import in one click.
+// Prices are PKR placeholders, all between Rs 4,000 and Rs 5,000 (BRAND.store.priceMin / priceMax).
+// Photos are free Unsplash images used until the soomoo shoot is ready (see docs/image-prompts.md).
 
 export type Category = "coats" | "jackets" | "hoodies";
 export type Gender = "men" | "women" | "unisex";
@@ -17,6 +19,7 @@ export type Product = {
   description: string;
   details: string[];
   isNew?: boolean;
+  inStock?: boolean; // false = shown as sold out (default: in stock)
 };
 
 export const photo = (id: string, w = 1600) =>
@@ -36,7 +39,7 @@ export const PRODUCTS: Product[] = [
     name: "Camel Wool Overcoat",
     category: "coats",
     gender: "men",
-    price: 320,
+    price: 4850,
     colors: [
       { name: "Camel", hex: "#b38c62" },
       { name: "Charcoal", hex: "#3a3a3a" },
@@ -52,7 +55,7 @@ export const PRODUCTS: Product[] = [
     name: "Ivory Overcoat",
     category: "coats",
     gender: "men",
-    price: 340,
+    price: 4950,
     colors: [
       { name: "Ivory", hex: "#e8e2d6" },
       { name: "Black", hex: "#1f1f1f" },
@@ -67,7 +70,7 @@ export const PRODUCTS: Product[] = [
     name: "Camel Wool Shacket",
     category: "coats",
     gender: "men",
-    price: 240,
+    price: 4550,
     colors: [
       { name: "Camel", hex: "#b38c62" },
       { name: "Black", hex: "#1f1f1f" },
@@ -83,7 +86,7 @@ export const PRODUCTS: Product[] = [
     name: "Utility Fleece Jacket",
     category: "jackets",
     gender: "men",
-    price: 95,
+    price: 4050,
     colors: [{ name: "Charcoal", hex: "#3a3a3a" }],
     sizes: ["S", "M", "L", "XL"],
     images: ["/images/products/utility-fleece-jacket-1.jpg", "/images/products/utility-fleece-jacket-2.jpg"],
@@ -95,7 +98,7 @@ export const PRODUCTS: Product[] = [
     name: "Classic Bomber Jacket",
     category: "jackets",
     gender: "men",
-    price: 140,
+    price: 4200,
     colors: [{ name: "Olive", hex: "#4f5a3e" }],
     sizes: ["S", "M", "L", "XL"],
     images: ["/images/products/classic-bomber-jacket-1.jpg", "/images/products/classic-bomber-jacket-2.jpg"],
@@ -107,7 +110,7 @@ export const PRODUCTS: Product[] = [
     name: "Puffer Jacket",
     category: "jackets",
     gender: "men",
-    price: 195,
+    price: 4400,
     colors: [{ name: "Navy", hex: "#2d3a56" }],
     sizes: ["S", "M", "L", "XL"],
     images: ["/images/products/puffer-jacket-1.jpg", "/images/products/puffer-jacket-2.jpg"],
@@ -119,7 +122,7 @@ export const PRODUCTS: Product[] = [
     name: "Sherpa Lined Denim Jacket",
     category: "jackets",
     gender: "men",
-    price: 160,
+    price: 4250,
     colors: [{ name: "Indigo", hex: "#3f5f86" }],
     sizes: ["S", "M", "L", "XL"],
     images: ["/images/products/sherpa-lined-denim-jacket-1.jpg", "/images/products/sherpa-lined-denim-jacket-2.jpg"],
@@ -131,7 +134,7 @@ export const PRODUCTS: Product[] = [
     name: "Stand Collar Bomber",
     category: "jackets",
     gender: "men",
-    price: 150,
+    price: 4250,
     colors: [{ name: "Taupe", hex: "#8c7b6b" }],
     sizes: ["S", "M", "L", "XL"],
     images: ["/images/products/stand-collar-bomber-1.jpg", "/images/products/stand-collar-bomber-2.jpg"],
@@ -143,7 +146,7 @@ export const PRODUCTS: Product[] = [
     name: "Leather Flight Jacket",
     category: "jackets",
     gender: "men",
-    price: 340,
+    price: 4950,
     colors: [{ name: "Dark brown", hex: "#3b2a24" }],
     sizes: ["S", "M", "L", "XL"],
     images: ["/images/products/leather-flight-jacket-1.jpg", "/images/products/leather-flight-jacket-2.jpg"],
@@ -155,7 +158,7 @@ export const PRODUCTS: Product[] = [
     name: "Leather Biker Racer Jacket",
     category: "jackets",
     gender: "men",
-    price: 320,
+    price: 4850,
     colors: [{ name: "Black", hex: "#1f1f1f" }],
     sizes: ["S", "M", "L", "XL"],
     images: ["/images/products/leather-biker-racer-jacket-1.jpg", "/images/products/leather-biker-racer-jacket-2.jpg"],
@@ -167,7 +170,7 @@ export const PRODUCTS: Product[] = [
     name: "Varsity Jacket",
     category: "jackets",
     gender: "men",
-    price: 130,
+    price: 4150,
     colors: [{ name: "Sky blue", hex: "#7aa5d6" }],
     sizes: ["S", "M", "L", "XL"],
     images: ["/images/products/varsity-jacket-1.jpg", "/images/products/varsity-jacket-2.jpg", "/images/products/varsity-jacket-3.jpg"],
@@ -179,7 +182,7 @@ export const PRODUCTS: Product[] = [
     name: "Cloud Puffer",
     category: "jackets",
     gender: "men",
-    price: 210,
+    price: 4450,
     colors: [
       { name: "Black", hex: "#1f1f1f" },
       { name: "Olive", hex: "#5f6650" },
@@ -195,7 +198,7 @@ export const PRODUCTS: Product[] = [
     name: "Field Bomber",
     category: "jackets",
     gender: "unisex",
-    price: 180,
+    price: 4350,
     colors: [
       { name: "Rust", hex: "#a0573a" },
       { name: "Olive", hex: "#4f5a3e" },
@@ -210,7 +213,7 @@ export const PRODUCTS: Product[] = [
     name: "Leather Moto",
     category: "jackets",
     gender: "men",
-    price: 360,
+    price: 5000,
     colors: [{ name: "Brown", hex: "#6b4429" }],
     sizes: ["S", "M", "L", "XL"],
     images: [photo("1614252369475-531eba835eb1"), photo("1771310961655-b1f044b227ab")],
@@ -222,7 +225,7 @@ export const PRODUCTS: Product[] = [
     name: "Heavy Hoodie",
     category: "hoodies",
     gender: "unisex",
-    price: 95,
+    price: 4050,
     colors: [
       { name: "Rust", hex: "#8a5a40" },
       { name: "Stone", hex: "#9b948a" },
@@ -238,7 +241,7 @@ export const PRODUCTS: Product[] = [
     name: "Everyday Hoodie",
     category: "hoodies",
     gender: "men",
-    price: 90,
+    price: 4000,
     colors: [
       { name: "Heather", hex: "#a8a6a0" },
       { name: "White", hex: "#f2f0ec" },
@@ -253,7 +256,7 @@ export const PRODUCTS: Product[] = [
     name: "Black Zip Hoodie",
     category: "hoodies",
     gender: "men",
-    price: 85,
+    price: 4000,
     colors: [{ name: "Black", hex: "#1f1f1f" }],
     sizes: ["S", "M", "L", "XL"],
     images: ["/images/products/black-zip-hoodie-1.jpg", "/images/products/black-zip-hoodie-2.jpg"],
@@ -283,7 +286,10 @@ export const LOOKBOOK = [
   photo("1737508945707-ebdccee97cc5"),
 ];
 
+// Pure helpers that work on any list of products (starter or from the database), safe in client components.
+export const bySlug = (list: Product[], slug: string) => list.find((p) => p.slug === slug);
+export const inCategory = (list: Product[], c: Category) => list.filter((p) => p.category === c);
 export const getProduct = (slug: string) => PRODUCTS.find((p) => p.slug === slug);
 export const byCategory = (c: Category) => PRODUCTS.filter((p) => p.category === c);
-export const formatPrice = (n: number) => `${BRAND.store.currency}${n}`;
+export { formatPrice };
 export const isCategory = (s: string): s is Category => CATEGORIES.some((c) => c.slug === s);

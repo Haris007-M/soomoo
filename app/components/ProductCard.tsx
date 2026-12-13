@@ -11,13 +11,15 @@ export default function ProductCard({ product, sizes = "(min-width: 1024px) 25vw
     <div className="reveal group relative block">
       <div className="relative aspect-[3/4] overflow-hidden rounded-3xl bg-sand">
         <Link href={href} tabIndex={-1} aria-hidden="true" className="absolute inset-0 block">
-          <Image
-            src={main}
-            alt=""
-            fill
-            sizes={sizes}
-            className="object-cover transition-transform duration-[800ms] ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-[1.035]"
-          />
+          {main && (
+            <Image
+              src={main}
+              alt=""
+              fill
+              sizes={sizes}
+              className="object-cover transition-transform duration-[800ms] ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-[1.035]"
+            />
+          )}
           {alt && (
             <Image
               src={alt}
@@ -29,7 +31,8 @@ export default function ProductCard({ product, sizes = "(min-width: 1024px) 25vw
             />
           )}
         </Link>
-        {product.isNew && <span className="glass absolute left-3 top-3 z-[2] rounded-full px-2.5 py-1 text-[0.72rem]">New</span>}
+        {product.inStock === false && <span className="glass absolute left-3 top-3 z-[2] rounded-full px-2.5 py-1 text-[0.72rem]">Sold out</span>}
+        {product.isNew && product.inStock !== false && <span className="glass absolute left-3 top-3 z-[2] rounded-full px-2.5 py-1 text-[0.72rem]">New</span>}
         <AddToBag product={product} />
       </div>
       <Link href={href} className="block">

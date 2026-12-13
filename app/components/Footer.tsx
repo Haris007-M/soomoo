@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BRAND } from "../lib/brand";
+import { getSocials } from "../lib/catalog";
 
 const COLS = [
   {
@@ -31,7 +32,17 @@ const COLS = [
 ];
 
 // Frosted glass panel over a big "soomoo" wordmark: the word shows sharp above the panel and melts into a blur behind it.
-export default function Footer() {
+const SOCIAL_LABELS: [keyof Awaited<ReturnType<typeof getSocials>>, string][] = [
+  ["instagram", "Instagram"],
+  ["tiktok", "TikTok"],
+  ["facebook", "Facebook"],
+  ["youtube", "YouTube"],
+  ["whatsapp_channel", "WhatsApp channel"],
+];
+
+export default async function Footer() {
+  const socials = await getSocials();
+  const social = SOCIAL_LABELS.filter(([k]) => socials[k]?.startsWith("http"));
   return (
     <footer className="relative mx-auto mt-[clamp(56px,7vw,110px)] w-full max-w-[1400px] px-4 pb-7 md:px-8">
       <p aria-hidden="true" className="relative z-0 select-none font-serif text-[clamp(5rem,19vw,17rem)] leading-[0.8] tracking-[-0.04em]">
@@ -42,7 +53,20 @@ export default function Footer() {
         style={{ marginTop: "calc(clamp(5rem, 19vw, 17rem) * -0.27)" }}
       >
         <div className="grid grid-cols-2 gap-7 lg:grid-cols-[1.4fr_repeat(3,minmax(0,1fr))]">
-          <p className="max-w-[18em] text-muted">{BRAND.blurb}</p>
+          <div>
+            <p className="max-w-[18em] text-muted">{BRAND.blurb}</p>
+            {social.length > 0 && (
+              <ul className="mt-4 flex flex-wrap gap-2 text-[0.85rem]" aria-label="Social links">
+                {social.map(([k, label]) => (
+                  <li key={k}>
+                    <a href={socials[k]} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center rounded-full border border-line px-3.5 hover:border-ink">
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
           {COLS.map((c) => (
             <div key={c.title}>
               <h4 className="mb-3 text-sm font-medium text-muted">{c.title}</h4>

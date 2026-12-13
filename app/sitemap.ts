@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { POSTS } from "./lib/blog";
-import { CATEGORIES, PRODUCTS } from "./lib/products";
+import { getProducts } from "./lib/catalog";
+import { CATEGORIES } from "./lib/products";
 import { SITE_URL } from "./lib/site";
 
 // Fixed dates (no clock reads) so the file builds ahead of time. Update when the content changes.
@@ -13,7 +14,8 @@ const page = (path: string, priority: number, changeFrequency: MetadataRoute.Sit
   priority,
 });
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const PRODUCTS = await getProducts();
   return [
     page("", 1, "weekly"),
     page("/shop", 0.9, "weekly"),

@@ -1,20 +1,23 @@
+import { BRAND } from "./brand";
+import { formatPrice } from "./money";
+
 // Copy for the help pages (FAQ, size guide). Placeholder policies: replace with the real ones before launch.
 
 export const FAQ: { group: string; items: { q: string; a: string }[] }[] = [
   {
     group: "Orders",
     items: [
-      { q: "How do I place an order?", a: "Choose a size, add pieces to your bag and check out. You'll get an email confirmation straight away." },
-      { q: "Can I change or cancel my order?", a: "Yes, within one hour of ordering. Write to us through the contact page with your order number." },
-      { q: "Which payment methods do you take?", a: "Major cards and popular digital wallets. Payment is handled by a secure payment provider." },
+      { q: "How do I place an order?", a: "Choose a size, add pieces to your bag, enter your delivery details and tap Order on WhatsApp. Your order opens in WhatsApp already written. Press Send, and we confirm it with you on the same chat." },
+      { q: "Can I change or cancel my order?", a: "Yes, within one hour of ordering. Message us on WhatsApp with your order number." },
+      { q: "Which payment methods do you take?", a: "We agree the payment method with you on WhatsApp when we confirm your order." },
     ],
   },
   {
     group: "Shipping",
     items: [
       { q: "How long does delivery take?", a: "Standard delivery takes 3–5 working days. Express takes 1–2 working days." },
-      { q: "Do you ship internationally?", a: "We're starting with selected countries. You'll see if we deliver to you at checkout." },
-      { q: "How much is shipping?", a: "Free on orders over $150. Otherwise standard shipping is $12." },
+      { q: "Do you ship internationally?", a: "For now we deliver within Pakistan." },
+      { q: "How much is shipping?", a: `Free on orders over ${formatPrice(BRAND.store.freeShippingOver)}. Otherwise standard shipping is ${formatPrice(BRAND.store.shippingFee)}.` },
     ],
   },
   {

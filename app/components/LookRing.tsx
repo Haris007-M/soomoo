@@ -5,15 +5,17 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { cart } from "../lib/cart";
 import { LOOKS } from "../lib/looks";
-import { formatPrice, getProduct } from "../lib/products";
+import { bySlug, formatPrice, type Product } from "../lib/products";
 
 const N = LOOKS.length;
 const STEP = (Math.PI * 2) / N;
 const wrapIdx = (n: number) => ((Math.round(n) % N) + N) % N;
+// The lineup runs one way: first look to last look, then it stops (no looping).
+const clamp = (n: number) => Math.max(0, Math.min(N - 1, n));
 
 // "Try the Look": models stand on a 3D ring. Drag, scroll, tap or use arrows to spin;
 // the look at the front is sharp and shoppable, the rest shrink, blur and fade behind.
-export default function LookRing() {
+export default function LookRing({ products: catalogue }: { products: Product[] }) {
   const [active, setActive] = useState(0);
   const [added, setAdded] = useState(-1);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -22,15 +24,12 @@ export default function LookRing() {
 
   const nudge = (by: number) => {
     const st = s.current;
-    st.target = Math.round(st.target) + by;
+    st.target = clamp(Math.round(st.target) + by);
     st.lastInput = performance.now();
   };
   const bringToFront = (i: number) => {
     const st = s.current;
-    let d = i - wrapIdx(st.target);
-    if (d > N / 2) d -= N;
-    if (d < -N / 2) d += N;
-    st.target = Math.round(st.target) + d;
+    st.target = clamp(i);
     st.lastInput = performance.now();
   };
 
@@ -52,7 +51,8 @@ export default function LookRing() {
       const R = Math.min(stage.clientWidth * 0.4, 460);
       modelRefs.current.forEach((m, i) => {
         if (!m) return;
-        const a = (i - st.rot) * STEP;
+        // Looks more than half a turn away stay hidden behind, so the last look never shows the first beside it.
+        const a = Math.max(-Math.PI, Math.min(Math.PI, (i - st.rot) * STEP));
         const t = (Math.cos(a) + 1) / 2;
         // Middle model biggest; the two beside it ~80%, the next two ~50%, the back ones smallest.
         const scale = 0.4 + 0.6 * t ** 2.6;
@@ -75,18 +75,24 @@ export default function LookRing() {
     // moves at least one look, so a single mouse-wheel notch always turns it.
     let wheelTimer = 0;
     let wheelStart: number | null = null;
+    let lastWheel = 0;
     const onWheel = (e: WheelEvent) => {
-      e.preventDefault();
       let d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
       if (e.deltaMode === 1) d *= 40; // Firefox reports lines, not pixels
+      // On the last look (scrolling on) or the first look (scrolling back), a fresh scroll moves the page
+      // instead. A short pause is needed first, so the tail of a spin that just ended is not mistaken for it.
+      const atEnd = (d > 0 && st.target >= N - 1 - 0.001) || (d < 0 && st.target <= 0.001);
+      if (atEnd && wheelStart === null && performance.now() - lastWheel > 300) return;
+      e.preventDefault();
+      lastWheel = performance.now();
       if (wheelStart === null) wheelStart = Math.round(st.target);
-      st.target += Math.max(-1, Math.min(1, d / 260));
+      st.target = clamp(st.target + Math.max(-1, Math.min(1, d / 260)));
       st.lastInput = performance.now();
       window.clearTimeout(wheelTimer);
       wheelTimer = window.setTimeout(() => {
         const moved = st.target - (wheelStart ?? 0);
         const steps = Math.abs(moved) < 0.02 ? 0 : Math.sign(moved) * Math.max(1, Math.round(Math.abs(moved)));
-        st.target = (wheelStart ?? 0) + steps;
+        st.target = clamp((wheelStart ?? 0) + steps);
         wheelStart = null;
       }, 140);
     };
@@ -97,7 +103,7 @@ export default function LookRing() {
       ? 0
       : window.setInterval(() => {
           if (!st.hover && !st.dragging && performance.now() - st.lastInput > 5000) {
-            st.target = Math.round(st.target) + 1;
+            st.target = clamp(Math.round(st.target) + 1); // stays on the last look
           }
         }, 3800);
 
@@ -129,13 +135,13 @@ export default function LookRing() {
     st.vx = (e.clientX - st.lastX) / Math.max(now - st.lastT, 1);
     st.lastX = e.clientX;
     st.lastT = now;
-    st.rot = st.target = st.startRot - dx / (e.currentTarget.clientWidth * 0.22);
+    st.rot = st.target = clamp(st.startRot - dx / (e.currentTarget.clientWidth * 0.22));
   };
   const endDrag = (e: React.PointerEvent<HTMLDivElement>) => {
     const st = s.current;
     if (!st.dragging) return;
     st.dragging = false;
-    st.target = Math.round(st.rot - st.vx * 2.2);
+    st.target = clamp(Math.round(st.rot - st.vx * 2.2));
     st.lastInput = performance.now();
     // A tap (no drag) on a model brings it to the front.
     if (!st.moved) {
@@ -145,7 +151,7 @@ export default function LookRing() {
   };
 
   const look = LOOKS[active];
-  const product = getProduct(look.product);
+  const product = bySlug(catalogue, look.product);
   const products = product ? [product] : [];
 
   const addLook = () => {
@@ -256,9 +262,10 @@ export default function LookRing() {
         <button
           type="button"
           onClick={addLook}
+          disabled={!product || product.inStock === false}
           className="mt-3 flex h-14 items-center justify-between rounded-full bg-ink px-6 text-white transition-transform active:scale-[0.98]"
         >
-          {added === active ? "Added to bag" : "Add to bag"} <span aria-hidden="true">{added === active ? "✓" : "→"}</span>
+          {product?.inStock === false ? "Sold out" : added === active ? "Added to bag" : "Add to bag"} <span aria-hidden="true">{added === active ? "✓" : "→"}</span>
         </button>
       </aside>
     </div>

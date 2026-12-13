@@ -3,7 +3,8 @@ import Image from "next/image";
 import Accordion from "../components/Accordion";
 import ContactForm from "../components/ContactForm";
 import { SectionHead } from "../components/Sections";
-import { getProduct } from "../lib/products";
+import { getProduct, formatPrice } from "../lib/products";
+import { BRAND } from "../lib/brand";
 import { KEYWORDS } from "../lib/site";
 import { pageMeta } from "../lib/seo";
 
@@ -21,7 +22,7 @@ const INFO = [
   { label: "Social", value: "@soomoo" },
 ];
 const FAQ = [
-  { q: "Shipping", a: "Free over $150. Orders leave within 2 working days." },
+  { q: "Shipping", a: `Free over ${formatPrice(BRAND.store.freeShippingOver)}. Orders leave within 2 working days.` },
   { q: "Returns", a: "30 days, free. Unworn, tags on." },
   { q: "Size guide", a: "Our coats run true to size. Between sizes? Size up for layering." },
   { q: "Care", a: "Wool: dry clean. Hoodies: cold wash, inside out." },

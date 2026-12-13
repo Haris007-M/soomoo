@@ -2,17 +2,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Doc, PageHead } from "../components/Doc";
 import { KEYWORDS } from "../lib/site";
+import { BRAND } from "../lib/brand";
+import { formatPrice } from "../lib/money";
+
+const FREE = formatPrice(BRAND.store.freeShippingOver);
 import { pageMeta } from "../lib/seo";
 
 export const metadata: Metadata = pageMeta({
   title: "Shipping & returns",
-  description: "soomoo shipping times and prices, free shipping over $150, and free 30-day returns.",
+  description: `soomoo shipping times and prices, free shipping over ${FREE}, and free ${BRAND.store.returnDays}-day returns.`,
   path: "/shipping",
   keywords: KEYWORDS.shipping,
 });
 
 const BAND = [
-  { big: "Free", small: "Shipping on orders over $150" },
+  { big: "Free", small: `Shipping on orders over ${FREE}` },
   { big: "30 days", small: "Free returns, unworn with tags" },
   { big: "1–5 days", small: "Delivery, depending on speed" },
 ];
@@ -20,7 +24,7 @@ const BAND = [
 export default function ShippingPage() {
   return (
     <div className="page-in mx-auto w-full max-w-[1400px] px-4 pt-[110px] md:px-8">
-      <PageHead title="Shipping" em="& returns." sub="Simple, and free over $150." />
+      <PageHead title="Shipping" em="& returns." sub={`Simple, and free over ${FREE}.`} />
 
       <div className="mb-[clamp(36px,5vw,64px)] grid gap-3 md:grid-cols-3">
         {BAND.map((b) => (
@@ -51,17 +55,17 @@ export default function ShippingPage() {
                       <tr>
                         <td>Standard</td>
                         <td>3–5 working days</td>
-                        <td>$12 · free over $150</td>
+                        <td>{formatPrice(BRAND.store.shippingFee)} · free over {FREE}</td>
                       </tr>
                       <tr>
                         <td>Express</td>
                         <td>1–2 working days</td>
-                        <td>$20</td>
+                        <td>{formatPrice(BRAND.store.expressFee)}</td>
                       </tr>
                     </tbody>
                   </table>
                 </div>
-                <p>Orders placed before 1pm on a working day leave the same day. You&apos;ll get a tracking link by email.</p>
+                <p>Orders placed before 1pm on a working day leave the same day. We message you the tracking details on WhatsApp.</p>
               </>
             ),
           },
@@ -73,9 +77,9 @@ export default function ShippingPage() {
                 <p>Changed your mind? Send unworn pieces back with the tags on within 30 days of delivery. Returns are free.</p>
                 <ul>
                   <li>
-                    Start a return through the <Link href="/contact">contact page</Link> with your order number.
+                    Start a return by messaging us on WhatsApp or through the <Link href="/contact">contact page</Link> with your order number.
                   </li>
-                  <li>We&apos;ll email you a prepaid return label.</li>
+                  <li>We&apos;ll arrange the return pickup with you on WhatsApp.</li>
                   <li>Pack the piece in its original packaging if you can.</li>
                 </ul>
               </>

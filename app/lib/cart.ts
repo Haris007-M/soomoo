@@ -16,7 +16,7 @@ function load() {
   loaded = true;
   try {
     const raw = window.localStorage.getItem(KEY);
-    if (raw) items = JSON.parse(raw) as CartItem[];
+    items = raw ? (JSON.parse(raw) as CartItem[]) : EMPTY;
   } catch {
     items = EMPTY;
   }
@@ -40,6 +40,10 @@ export const cart = {
     load();
     const found = items.find((i) => same(i, item));
     commit(found ? items.map((i) => (same(i, item) ? { ...i, qty: i.qty + 1 } : i)) : [...items, { ...item, qty: 1 }]);
+  },
+  clear() {
+    load();
+    commit(EMPTY);
   },
   setQty(item: Omit<CartItem, "qty">, qty: number) {
     load();

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Banner } from "../components/Sections";
-import { HERO_IMAGES, PRODUCTS } from "../lib/products";
+import { getProducts } from "../lib/catalog";
+import { HERO_IMAGES } from "../lib/products";
 import { KEYWORDS } from "../lib/site";
 import { pageMeta } from "../lib/seo";
 
@@ -13,10 +14,13 @@ export const metadata: Metadata = pageMeta({
   keywords: KEYWORDS.lookbook,
 });
 
-// Every product photo once: all second shots, then all first shots, so the same piece never sits side by side.
-const SHOTS = [...PRODUCTS.map((p) => ({ p, src: p.images[1] })), ...PRODUCTS.slice().reverse().map((p) => ({ p, src: p.images[0] }))];
-
-export default function LookbookPage() {
+export default async function LookbookPage() {
+  const products = (await getProducts()).filter((p) => p.images.length > 0);
+  // Every product photo once: all second shots, then all first shots, so the same piece never sits side by side.
+  const SHOTS = [
+    ...products.filter((p) => p.images[1]).map((p) => ({ p, src: p.images[1] })),
+    ...products.slice().reverse().map((p) => ({ p, src: p.images[0] })),
+  ];
   return (
     <div className="page-in mx-auto w-full max-w-[1400px] px-4 pt-[110px] md:px-8">
       <div className="mb-7 flex flex-wrap items-end justify-between gap-5">
@@ -30,7 +34,7 @@ export default function LookbookPage() {
       <Banner href="/shop/coats" src={HERO_IMAGES.lb} alt="Man in an olive bomber jacket" line1="Worn in" line2="the cold." cta="Shop the edit" />
       <div className="mt-3 columns-1 gap-3 sm:columns-2 lg:columns-3">
         {SHOTS.map(({ p, src }, i) => (
-          <Link key={src} href={`/product/${p.slug}`} className="reveal group mb-3 block break-inside-avoid">
+          <Link key={`${p.slug}-${i}`} href={`/product/${p.slug}`} className="reveal group mb-3 block break-inside-avoid">
             <div className="relative overflow-hidden rounded-[1.75rem] bg-sand">
               <Image
                 src={src}

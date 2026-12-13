@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { cart } from "../lib/cart";
+import { track } from "../lib/track";
 import type { Product } from "../lib/products";
 
 // Quick add on a product card. A glass pill that slides in from the right on hover (or keyboard focus);
@@ -14,6 +15,7 @@ export default function AddToBag({ product }: { product: Product }) {
   return (
     <button
       type="button"
+      disabled={product.inStock === false}
       className={`add-bag${done ? " is-done" : ""}`}
       aria-label={`Add ${product.name} to bag`}
       onClick={() => {
@@ -22,6 +24,7 @@ export default function AddToBag({ product }: { product: Product }) {
           color: product.colors[0].name,
           size: product.sizes.includes("M") ? "M" : product.sizes[0],
         });
+        track("add_to_bag", { product: product.slug });
         setDone(true);
         clearTimeout(timer.current);
         timer.current = setTimeout(() => setDone(false), 1600);
