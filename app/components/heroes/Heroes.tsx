@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import LookLineup from "../LookLineup";
+import HeroDepth from "./HeroDepth";
 import { BRAND } from "../../lib/brand";
 import { bySlug, getProducts } from "../../lib/catalog";
 import { HERO_IMAGES, formatPrice, getProduct, type Product } from "../../lib/products";
@@ -24,7 +25,7 @@ function PrimaryCta({ href = "/shop", children }: { href?: string; children: Rea
 
 /* 1 — Editorial portrait (MORÉ style): serif headline on a warm card, portrait melting into it, leaf shadow. */
 export async function HeroEditorial({ preload }: HeroProps) {
-  const featured = (bySlug(await getProducts(), "cloud-puffer-black") ?? getProduct("cloud-puffer-black")) as Product;
+  const featured = (bySlug(await getProducts(), "black-leather-jacket") ?? getProduct("black-leather-jacket")) as Product;
   return (
     <section className="mx-auto w-full max-w-[1400px] px-4 pt-24 md:px-8 md:pt-28">
       <div className="relative grid overflow-hidden rounded-[2rem] bg-[linear-gradient(105deg,#ede8e0_0%,#e7e1d8_60%,#e2dbd1_100%)] md:min-h-[min(calc(100svh-8rem),760px)] md:grid-cols-[0.95fr_1.05fr]">
@@ -50,11 +51,11 @@ export async function HeroEditorial({ preload }: HeroProps) {
           {/* White studio background blends into the card (multiply) and fades in from the text side */}
           <Image
             src={featured.images[0]}
-            alt="soomoo model in a black quilted puffer jacket, hand in pocket"
+            alt="soomoo model in a black leather jacket, hand in pocket"
             fill
             preload={preload}
             sizes="(min-width: 768px) 55vw, 100vw"
-            className="object-cover object-[50%_28%] mix-blend-multiply [mask-image:linear-gradient(180deg,transparent_0,#000_22%)] md:object-[50%_36%] md:[mask-image:linear-gradient(90deg,transparent_0,#000_22%)]"
+            className="object-cover object-[50%_8%] mix-blend-multiply [mask-image:linear-gradient(180deg,transparent_0,#000_22%)] md:object-[50%_8%] md:[mask-image:linear-gradient(90deg,transparent_0,#000_22%)]"
           />
           <Link href={`/product/${featured.slug}`} className="glass absolute bottom-5 right-5 z-10 rounded-2xl px-4 py-3">
             <span className="block text-xs text-ink/70">Best seller</span>
@@ -149,7 +150,7 @@ export async function HeroFullBleed({ preload }: HeroProps) {
         </div>
         <Link href="/shop/coats" className="glass hidden w-64 items-center gap-3 rounded-3xl p-2 pr-4 md:flex">
           <span className="relative h-16 w-14 overflow-hidden rounded-2xl">
-            {feat?.images[0] && <Image src={feat.images[0]} alt="" fill sizes="56px" className="object-cover" />}
+            {feat?.images[0] && <Image src={feat.images[0]} alt="" fill sizes="56px" className="object-cover object-top" />}
           </span>
           <span>
             <span className="block text-xs text-ink/70">New in coats</span>
@@ -196,7 +197,7 @@ export function HeroDuo({ preload }: HeroProps) {
 /* 5 — Lineup: "Try the look" row of models, the chosen one comes forward. */
 export async function HeroLineup({ preload }: HeroProps) {
   const products = await getProducts();
-  const picks = ["heavy-hoodie-rust", "camel-wool-shacket", "camel-wool-overcoat", "puffer-jacket", "leather-moto"];
+  const picks = ["taupe-suede-finish-jacket", "camel-sherpa-collar-jacket", "black-leather-jacket", "sage-hooded-puffer", "grey-plaid-jacket"];
   const items = picks.flatMap((slug) => {
     const p = bySlug(products, slug);
     return p?.images[0] ? [{ slug, name: p.name, price: formatPrice(p.price), image: p.images[0] }] : [];
@@ -214,10 +215,13 @@ export async function HeroLineup({ preload }: HeroProps) {
   );
 }
 
+const HeroLayers = ({ preload }: HeroProps) => <HeroDepth preload={preload} shadow={<LeafShadow />} />;
+
 export const HEROES = [
   { id: 1, name: "Editorial portrait", note: "Serif headline on a warm card, portrait melting into it. Magazine feel.", Component: HeroEditorial },
   { id: 2, name: "Typography", note: "Giant soomoo wordmark with the model cutting through it.", Component: HeroTypography },
   { id: 3, name: "Full-bleed photo", note: "One full-screen campaign photo. Glass navbar sits on top of it.", Component: HeroFullBleed },
   { id: 4, name: "Duo", note: "Your two models side by side, message in the middle.", Component: HeroDuo },
   { id: 5, name: "Try the look", note: "A row of models; the chosen look comes forward. Auto-plays.", Component: HeroLineup },
+  { id: 6, name: "Depth", note: "Giant word behind a cut-out model. Layers follow the mouse and scroll.", Component: HeroLayers },
 ] as const;

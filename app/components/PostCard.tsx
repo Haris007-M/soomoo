@@ -13,7 +13,7 @@ export default function PostCard({ post }: { post: Post }) {
           alt={post.title}
           fill
           sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw"
-          className="object-cover transition-transform duration-[800ms] ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-[1.035]"
+          className="object-cover object-top transition-transform duration-[800ms] ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-[1.035]"
         />
       </div>
       <span className="mx-1 mt-3 block text-[0.82rem] text-muted">{postMeta(post)}</span>

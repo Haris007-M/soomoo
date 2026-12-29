@@ -71,7 +71,7 @@ export default function LookLineup({
                 fill
                 preload={preload && i === start}
                 sizes="(min-width: 768px) 40vw, 62vw"
-                className={`object-cover transition-transform duration-700 ${on ? "scale-100" : "scale-110"}`}
+                className={`origin-top object-cover object-top transition-transform duration-700 ${on ? "scale-100" : "scale-110"}`}
               />
             </button>
           );

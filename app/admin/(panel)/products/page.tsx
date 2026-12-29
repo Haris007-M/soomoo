@@ -56,7 +56,7 @@ export default async function Products({ searchParams }: PageProps<"/admin/produ
                   <td className="p-3">
                     <Link href={`/admin/products/${p.id}`} className="flex items-center gap-3">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      {p.images[0] ? <img src={p.images[0]} alt="" className="h-12 w-9 rounded-md bg-sand object-cover" /> : <span className="h-12 w-9 rounded-md bg-sand" />}
+                      {p.images[0] ? <img src={p.images[0]} alt="" className="h-12 w-9 rounded-md bg-sand object-cover object-top" /> : <span className="h-12 w-9 rounded-md bg-sand" />}
                       <span className="font-medium">{p.name}</span>
                     </Link>
                   </td>

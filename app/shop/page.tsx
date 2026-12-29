@@ -21,7 +21,7 @@ export default async function ShopPage() {
   const PRODUCTS = await getProducts();
   return (
     <div className="page-in mx-auto w-full max-w-[1400px] px-4 md:px-8">
-      <ShopHeader title="Shop" count={PRODUCTS.length} image="/images/looks/look07.webp" />
+      <ShopHeader title="Shop" count={PRODUCTS.length} image="/images/looks/jacket07.webp" />
       <AdBanner placement="shop_top" className="!px-0 pb-6" />
       {/* The grid reads ?for= from the URL, so it renders inside Suspense */}
       <Suspense fallback={<GridSkeleton />}>

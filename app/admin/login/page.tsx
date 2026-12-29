@@ -55,7 +55,7 @@ export default function LoginPage({ searchParams }: PageProps<"/admin/login">) {
 }
 
 async function Art() {
-  const featured = (bySlug(await getProducts(), "cloud-puffer-black") ?? getProduct("cloud-puffer-black")) as Product;
+  const featured = (bySlug(await getProducts(), "black-leather-jacket") ?? getProduct("black-leather-jacket")) as Product;
   return (
     <Image
       src={featured.images[0]}
@@ -63,7 +63,7 @@ async function Art() {
       fill
       preload
       sizes="(min-width: 768px) 55vw, 100vw"
-      className="object-cover object-[50%_28%] mix-blend-multiply [mask-image:linear-gradient(180deg,transparent_0,#000_22%)] md:object-[50%_36%] md:[mask-image:linear-gradient(90deg,transparent_0,#000_22%)]"
+      className="object-cover object-[50%_8%] mix-blend-multiply [mask-image:linear-gradient(180deg,transparent_0,#000_22%)] md:object-[50%_8%] md:[mask-image:linear-gradient(90deg,transparent_0,#000_22%)]"
     />
   );
 }

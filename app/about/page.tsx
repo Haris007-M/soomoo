@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Banner } from "../components/Sections";
-import { HERO_IMAGES, getProduct, type Product } from "../lib/products";
+import { getProduct, type Product } from "../lib/products";
 import { KEYWORDS } from "../lib/site";
 import { pageMeta } from "../lib/seo";
 //code update teting
@@ -16,9 +16,9 @@ const img = (slug: string, i: number) => (getProduct(slug) as Product).images[i]
 
 // Placeholder story copy: replace with the real soomoo story.
 const VALUES = [
-  { title: "Better fabric", text: "Wool blends, heavy fleece, recycled fills.", src: img("heavy-hoodie-rust", 0) },
-  { title: "Quiet design", text: "No logos shouting. Just good lines.", src: img("leather-flight-jacket", 1) },
-  { title: "Made to last", text: "Pieces you keep, not replace.", src: img("puffer-jacket", 1) },
+  { title: "Better fabric", text: "Wool blends, heavy fleece, recycled fills.", src: img("taupe-suede-finish-jacket", 0) },
+  { title: "Quiet design", text: "No logos shouting. Just good lines.", src: img("espresso-stand-collar-bomber", 0) },
+  { title: "Made to last", text: "Pieces you keep, not replace.", src: img("black-leather-jacket", 0) },
 ];
 
 export default function AboutPage() {
@@ -31,11 +31,11 @@ export default function AboutPage() {
       </h1>
       <div className="grid gap-3 md:grid-cols-2">
         {[
-          { src: img("camel-wool-overcoat", 1), alt: "soomoo camel wool overcoat" },
-          { src: img("camel-wool-shacket", 0), alt: "soomoo camel wool shacket" },
+          { src: img("camel-sherpa-collar-jacket", 0), alt: "soomoo camel sherpa collar jacket" },
+          { src: img("grey-plaid-jacket", 0), alt: "soomoo grey plaid jacket" },
         ].map((x, i) => (
           <div key={x.src} className="relative min-h-[360px] overflow-hidden rounded-[1.75rem] bg-sand md:min-h-[520px]">
-            <Image src={x.src} alt={x.alt} fill preload={i === 0} sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+            <Image src={x.src} alt={x.alt} fill preload={i === 0} sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-top" />
           </div>
         ))}
       </div>
@@ -51,7 +51,7 @@ export default function AboutPage() {
           {VALUES.map((v) => (
             <div key={v.title} className="reveal">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-sand">
-                <Image src={v.src} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
+                <Image src={v.src} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover object-top" />
               </div>
               <b className="mt-3 block font-medium">{v.title}</b>
               <span className="text-sm text-muted">{v.text}</span>
@@ -61,7 +61,7 @@ export default function AboutPage() {
       </section>
 
       <section className="pt-[clamp(48px,6vw,96px)]" aria-label="Shop">
-        <Banner href="/shop" src={HERO_IMAGES.snow} alt="Man in an ivory overcoat" line1="See the" line2="collection." cta="Shop now" />
+        <Banner href="/shop" src="/images/scenes/banner-about.webp" position="69% 10%" alt="Man in a grey plaid jacket on a sunlit terrace" line1="See the" line2="collection." cta="Shop now" />
       </section>
     </div>
   );

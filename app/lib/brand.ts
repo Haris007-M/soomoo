@@ -24,8 +24,8 @@ export const BRAND = {
     code: "PKR", // ISO code, used in structured data for search engines
     whatsapp: "923479022747", // orders and chat arrive here: country code + number, digits only (+92 347 9022747)
     // Every product price must be between these two (PKR, inclusive). The admin refuses prices outside the range.
-    priceMin: 4000,
-    priceMax: 5000,
+    priceMin: 4500,
+    priceMax: 6000,
     // PLACEHOLDERS: confirm your real numbers. The bag, the shipping page, the FAQ and the page descriptions all read these.
     freeShippingOver: 30000, // free shipping from this subtotal (PKR)
     shippingFee: 350, // flat fee below that (PKR)

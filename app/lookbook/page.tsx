@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Banner } from "../components/Sections";
 import { getProducts } from "../lib/catalog";
-import { HERO_IMAGES } from "../lib/products";
 import { KEYWORDS } from "../lib/site";
 import { pageMeta } from "../lib/seo";
 
@@ -31,7 +30,7 @@ export default async function LookbookPage() {
         </h1>
         <p className="max-w-[18em] text-muted">Tap any look to shop it.</p>
       </div>
-      <Banner href="/shop/coats" src={HERO_IMAGES.lb} alt="Man in an olive bomber jacket" line1="Worn in" line2="the cold." cta="Shop the edit" />
+      <Banner href="/shop/jackets" src="/images/scenes/banner-lookbook.webp" position="76% 10%" alt="Man in a black leather jacket on a snowy forest road" line1="Worn in" line2="the cold." cta="Shop the edit" />
       <div className="mt-3 columns-1 gap-3 sm:columns-2 lg:columns-3">
         {SHOTS.map(({ p, src }, i) => (
           <Link key={`${p.slug}-${i}`} href={`/product/${p.slug}`} className="reveal group mb-3 block break-inside-avoid">

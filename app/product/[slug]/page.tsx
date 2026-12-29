@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import ProductBuy from "../../components/ProductBuy";
+import ProductGallery from "../../components/ProductGallery";
 import { ProductSkeleton } from "../../components/Skeletons";
 import ProductCard from "../../components/ProductCard";
 import { SectionHead } from "../../components/Sections";
@@ -87,20 +87,7 @@ async function ProductDetails({ params }: { params: PageProps<"/product/[slug]">
       </nav>
 
       <div className="grid items-start gap-[clamp(20px,4vw,56px)] lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-        <div className="grid grid-cols-2 gap-2.5">
-          {product.images.map((src, i) => (
-            <div key={src} className={`relative aspect-[3/4] overflow-hidden rounded-[1.75rem] bg-sand ${i === 0 ? "max-md:col-span-2" : ""}`}>
-              <Image
-                src={src}
-                alt={i === 0 ? product.name : `${product.name}, second view`}
-                fill
-                preload={i === 0}
-                sizes="(min-width: 1024px) 28vw, (min-width: 768px) 50vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-          ))}
-        </div>
+        <ProductGallery key={product.slug} images={product.images} name={product.name} />
         <div className="lg:sticky lg:top-[100px]">
           <ProductBuy product={product} />
         </div>

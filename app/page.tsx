@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ProductCard from "./components/ProductCard";
 import LookRing from "./components/LookRing";
+import Turnaround from "./components/Turnaround";
 import Rail from "./components/Rail";
 import Newsletter from "./components/Newsletter";
 import { Banner, PhotoTile, SectionHead } from "./components/Sections";
 import { HEROES } from "./components/heroes/Heroes";
 import AdBanner from "./components/AdBanner";
 import { bySlug, getProducts } from "./lib/catalog";
-import { CATEGORIES, HERO_IMAGES, getProduct, type Product } from "./lib/products";
+import { CATEGORIES, getProduct, type Product } from "./lib/products";
 import { KEYWORDS, SITE_DESCRIPTION, SITE_NAME } from "./lib/site";
 import { BRAND } from "./lib/brand";
 import { formatPrice } from "./lib/money";
@@ -20,19 +21,20 @@ export const metadata: Metadata = {
   openGraph: { title: "soomoo — Coats, Jackets & Hoodies", description: SITE_DESCRIPTION, url: "/", siteName: SITE_NAME, type: "website" },
 };
 
-// Which hero the home page uses (1–5). Compare them all at /heroes.
-const HOME_HERO = 1;
+// Which hero the home page uses (1–6). Compare them all at /heroes.
+const HOME_HERO = 6;
 
 // Curated lists use slugs. The live catalogue decides what is actually shown.
-const BEST = ["camel-wool-shacket", "puffer-jacket", "heavy-hoodie-rust", "leather-moto", "camel-wool-overcoat", "black-zip-hoodie", "field-bomber"];
+const BEST = ["black-leather-jacket", "camel-sherpa-collar-jacket", "sage-hooded-puffer", "taupe-suede-finish-jacket", "navy-grey-fur-collar-jacket", "grey-plaid-jacket", "espresso-stand-collar-bomber"];
 
-const SOCIAL_ALTS = [
-  "Man in an olive bomber jacket",
-  "Man in a navy light puffer",
-  "Man in a sherpa-lined denim jacket",
-  "Man in a black leather flight jacket",
-  "Man in a black zip hoodie",
-  "Man in an olive field bomber jacket",
+// "Worn by you" photos: our model on location, in public/images/scenes.
+const SOCIAL = [
+  { src: "/images/scenes/social-cafe.webp", alt: "Man in a taupe suede finish jacket outside a cafe" },
+  { src: "/images/scenes/social-mountain.webp", alt: "Man in a sage hooded puffer on a snowy mountain trail" },
+  { src: "/images/scenes/social-park.webp", alt: "Man in an olive sherpa collar jacket in an autumn park" },
+  { src: "/images/scenes/social-night.webp", alt: "Man in a black leather jacket in the city at night" },
+  { src: "/images/scenes/social-station.webp", alt: "Man in a grey plaid jacket on a train platform" },
+  { src: "/images/scenes/social-lake.webp", alt: "Man in a navy fur collar jacket on a lake pier" },
 ];
 
 const SERVICES = [
@@ -55,43 +57,46 @@ export default async function Home() {
     return p.images[i] ?? p.images[0];
   };
   const best = BEST.map((s) => bySlug(products, s)).filter((p): p is Product => !!p);
-  const SOCIAL = [
-    HERO_IMAGES.lb,
-    img("puffer-jacket", 0),
-    img("sherpa-lined-denim-jacket", 1),
-    img("leather-flight-jacket", 0),
-    img("black-zip-hoodie", 1),
-    img("field-bomber", 1),
-  ];
   const STYLES = [
-    { label: "Puffer", href: "/shop/jackets", src: img("cloud-puffer-black", 1) },
-    { label: "Bomber", href: "/shop/jackets", src: img("field-bomber", 0) },
-    { label: "Denim", href: "/shop/jackets", src: "/images/products/style-denim.jpg" },
-    { label: "Leather Jacket", href: "/shop/jackets", src: img("leather-moto", 0) },
-    { label: "Wool Coat", href: "/shop/coats", src: img("camel-wool-overcoat", 0) },
-    { label: "Hoodie", href: "/shop/hoodies", src: img("everyday-hoodie-grey", 1) },
+    { label: "Puffer", href: "/shop/jackets", src: img("sage-hooded-puffer", 0) },
+    { label: "Bomber", href: "/shop/jackets", src: img("khaki-ribbed-bomber", 0) },
+    { label: "Suede", href: "/shop/jackets", src: img("taupe-suede-finish-jacket", 0) },
+    { label: "Leather Jacket", href: "/shop/jackets", src: img("black-leather-jacket", 0) },
+    { label: "Sherpa", href: "/shop/jackets", src: img("camel-sherpa-collar-jacket", 0) },
+    { label: "Fur Collar", href: "/shop/jackets", src: img("navy-grey-fur-collar-jacket", 0) },
   ];
 
   return (
     <>
       <Hero preload />
 
+      {/* Best sellers */}
+      <section className={sec} aria-label="Best sellers">
+        <Rail title="Best sellers">
+          {best.map((p) => (
+            <ProductCard key={p.slug} product={p} sizes="(min-width: 1024px) 25vw, 45vw" />
+          ))}
+        </Rail>
+      </section>
+
       {/* Try the look */}
       <section id="try-the-look" className="mx-auto w-full max-w-[1400px] scroll-mt-24 px-4 pt-24 md:px-8">
         <div className="mb-7 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <h2 className="font-serif text-[clamp(3rem,6vw,5.5rem)] leading-[0.9] tracking-[-0.02em]">Try the Look.</h2>
-          <p className="max-w-[22em] text-muted">Drag, scroll or tap to turn the lineup. The look at the front is yours to shop.</p>
+          <p className="max-w-[22em] text-muted">Use the arrows to turn the lineup. The look at the front is yours to shop.</p>
         </div>
         <LookRing products={products} />
-        <p className="mt-5 text-sm text-muted">Sample products and prices. Photos are Unsplash placeholders until the soomoo shoot.</p>
       </section>
+
+      {/* One jacket, every side */}
+      <Turnaround product={pick("camel-sherpa-collar-jacket")} />
 
       {/* Shop by category */}
       <section className={sec} aria-label="Shop by category">
         <SectionHead title="Shop by category" href="/shop" link="Shop all" />
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
           {CATEGORIES.map((c, i) => (
-            <Link key={c.slug} href={`/shop/${c.slug}`} className={i === 0 ? "col-span-2 md:col-span-1" : ""}>
+            <Link key={c.slug} href={`/shop/${c.slug}`} className={`reveal ${i === 0 ? "col-span-2 md:col-span-1" : ""}`}>
               <PhotoTile src={c.image} alt={c.name} sizes="(min-width: 768px) 33vw, 50vw" className={i === 0 ? "aspect-[16/11] md:aspect-[4/5]" : "aspect-[4/5]"}>
                 <span className="glass absolute bottom-4 left-4 z-10 inline-flex h-11 items-center rounded-full px-[18px] text-[0.92rem] font-medium">{c.name} →</span>
               </PhotoTile>
@@ -105,7 +110,7 @@ export default async function Home() {
         <SectionHead title="Shop by style" href="/shop" link="Shop all" />
         <div className="grid grid-cols-2 gap-x-3 gap-y-6 min-[521px]:grid-cols-3 min-[981px]:grid-cols-6">
           {STYLES.map((t) => (
-            <Link key={t.label} href={t.href} className="group block text-center">
+            <Link key={t.label} href={t.href} className="reveal group block text-center">
               <PhotoTile src={t.src} alt={t.label} sizes="(min-width: 981px) 16vw, (min-width: 521px) 33vw, 50vw" className="aspect-[3/4] rounded-[22px]" />
               <span className="mt-3 block text-[0.92rem] font-medium">{t.label}</span>
             </Link>
@@ -128,17 +133,17 @@ export default async function Home() {
 
       {/* Campaign banner */}
       <section className={sec} aria-label="Winter campaign">
-        <Banner href="/shop/coats" src={HERO_IMAGES.snow} alt="Man in an ivory overcoat" line1="Winter," line2="simplified." cta="Shop coats" position="50% 12%" />
+        <Banner href="/shop/jackets" clip="/video/winter-walk" alt="Model walking through snow in soomoo winter jackets" line1="Winter," line2="simplified." cta="Shop jackets" />
       </section>
 
       {/* Menswear */}
       <section className={sec} aria-label="Menswear">
         <div className="grid grid-cols-2 gap-2 sm:gap-3">
           {[
-            { label: "Coats", href: "/shop/coats", src: img("camel-wool-overcoat", 0) },
-            { label: "Jackets", href: "/shop/jackets", src: img("leather-moto", 0) },
+            { label: "Bombers", href: "/shop/jackets", src: "/images/scenes/campaign-bombers.webp" },
+            { label: "Jackets", href: "/shop/jackets", src: "/images/scenes/campaign-jackets.webp" },
           ].map((d) => (
-            <Link key={d.label} href={d.href}>
+            <Link key={d.label} href={d.href} className="reveal">
               <PhotoTile src={d.src} alt={`${d.label}: shop the edit`} sizes="50vw" className="aspect-[4/5]">
                 <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(0,0,0,.35),transparent_45%)]" />
                 <span className="absolute bottom-2.5 left-3.5 z-10 font-serif text-[clamp(3rem,6vw,5.4rem)] leading-none text-white [text-shadow:0_2px_30px_rgba(0,0,0,.25)] sm:bottom-[18px] sm:left-6">
@@ -148,15 +153,6 @@ export default async function Home() {
             </Link>
           ))}
         </div>
-      </section>
-
-      {/* Best sellers */}
-      <section className={sec} aria-label="Best sellers">
-        <Rail title="Best sellers">
-          {best.map((p) => (
-            <ProductCard key={p.slug} product={p} sizes="(min-width: 1024px) 25vw, 45vw" />
-          ))}
-        </Rail>
       </section>
 
       {/* Why soomoo */}
@@ -180,11 +176,11 @@ export default async function Home() {
       <section className={sec} aria-label="soomoo on Instagram">
         <SectionHead title="Worn by you" href="/lookbook" link="Lookbook" />
         <div className="grid grid-cols-3 gap-2.5 md:grid-flow-col md:grid-cols-6 md:grid-rows-2">
-          {SOCIAL.map((src, i) => {
+          {SOCIAL.map(({ src, alt }, i) => {
             const big = i === 0 || i === SOCIAL.length - 1;
             return (
-              <Link key={src} href="/lookbook" className={big ? "md:col-span-2 md:row-span-2" : ""}>
-                <PhotoTile src={src} alt={SOCIAL_ALTS[i]} sizes={big ? "(min-width: 768px) 33vw, 33vw" : "(min-width: 768px) 17vw, 33vw"} className={`aspect-square rounded-[1.25rem] ${big ? "md:aspect-auto md:h-full" : ""}`} />
+              <Link key={src} href="/lookbook" className={`reveal ${big ? "md:col-span-2 md:row-span-2" : ""}`}>
+                <PhotoTile src={src} alt={alt} sizes={big ? "(min-width: 768px) 33vw, 33vw" : "(min-width: 768px) 17vw, 33vw"} className={`aspect-square rounded-[1.25rem] ${big ? "md:aspect-auto md:h-full" : ""}`} />
               </Link>
             );
           })}
@@ -193,7 +189,7 @@ export default async function Home() {
 
       {/* Newsletter */}
       <section className={sec} aria-label="Newsletter">
-        <Newsletter image={img("camel-wool-shacket", 1)} alt="Man in a beige overcoat on a city street" />
+        <Newsletter image="/images/scenes/signup-lounge.webp" alt="Man in a beige sherpa collar jacket" />
       </section>
     </>
   );

@@ -35,7 +35,7 @@ export default function ContactPage() {
       <div className="grid items-stretch gap-3 md:grid-cols-2">
         <ContactForm />
         <div className="relative min-h-[420px] overflow-hidden rounded-[1.75rem] bg-sand">
-          <Image src={getProduct("black-zip-hoodie")!.images[0]} alt="soomoo black zip hoodie" fill preload sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+          <Image src={getProduct("grey-plaid-jacket")!.images[0]} alt="soomoo grey plaid jacket" fill preload sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-top" />
         </div>
       </div>
 

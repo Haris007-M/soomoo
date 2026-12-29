@@ -120,7 +120,7 @@ export default function BagView({ products, channelUrl }: { products: Product[];
     return (
       <div className="grid items-center gap-6 md:grid-cols-2">
         <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-sand">
-          {pic && <Image src={pic} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />}
+          {pic && <Image src={pic} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-top" />}
         </div>
         <div>
           <h2 className="font-serif text-[clamp(2.4rem,4.4vw,4rem)] leading-[0.95]">Your bag is empty.</h2>
@@ -144,7 +144,7 @@ export default function BagView({ products, channelUrl }: { products: Product[];
               className="grid grid-cols-[76px_minmax(0,1fr)_auto] items-center gap-4 rounded-3xl border border-line bg-white/55 p-3 md:grid-cols-[96px_minmax(0,1fr)_auto]"
             >
               <Link href={`/product/${r.slug}`} className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-sand">
-                {r.p.images[0] && <Image src={r.p.images[0]} alt={r.p.name} fill sizes="96px" className="object-cover" />}
+                {r.p.images[0] && <Image src={r.p.images[0]} alt={r.p.name} fill sizes="96px" className="object-cover object-top" />}
               </Link>
               <div>
                 <Link href={`/product/${r.slug}`} className="font-medium">

@@ -28,7 +28,7 @@ export default function BlogPage() {
             fill
             preload
             sizes="(min-width: 1024px) 55vw, 100vw"
-            className="object-cover transition-transform duration-[800ms] ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-[1.035]"
+            className="object-cover object-top transition-transform duration-[800ms] ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-[1.035]"
           />
         </div>
         <div className="flex flex-col justify-end gap-3.5 rounded-[1.75rem] border border-line bg-white/60 p-[clamp(22px,3vw,40px)]">

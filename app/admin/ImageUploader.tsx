@@ -53,7 +53,7 @@ export default function ImageUploader({ name, initial = [], max = 8 }: { name: s
           {urls.map((u, i) => (
             <li key={u + i} className="grid gap-1.5 rounded-xl border border-line bg-white p-1.5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={u} alt="" className="aspect-[3/4] w-full rounded-lg bg-sand object-cover" />
+              <img src={u} alt="" className="aspect-[3/4] w-full rounded-lg bg-sand object-cover object-top" />
               <div className="flex items-center justify-between text-xs">
                 <span className="text-muted">{i === 0 ? "Main" : `#${i + 1}`}</span>
                 <span className="flex gap-1">

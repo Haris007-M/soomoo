@@ -33,8 +33,7 @@ export function ProductSkeleton() {
     <div aria-hidden="true" className="animate-pulse">
       <div className="mb-6 h-4 w-48 rounded bg-sand" />
       <div className="grid gap-10 lg:grid-cols-12">
-        <div className="grid grid-cols-2 gap-2.5 lg:col-span-7">
-          <div className="aspect-[3/4] rounded-[1.75rem] bg-sand" />
+        <div className="lg:col-span-7">
           <div className="aspect-[3/4] rounded-[1.75rem] bg-sand" />
         </div>
         <div className="space-y-4 lg:col-span-5">

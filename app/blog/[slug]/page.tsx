@@ -81,7 +81,7 @@ async function Article({ params }: { params: PageProps<"/blog/[slug]">["params"]
       </header>
 
       <div className="relative mx-auto mb-9 aspect-video max-w-[1100px] overflow-hidden rounded-[2rem] bg-sand">
-        <Image src={postImage(post)} alt={post.title} fill preload sizes="(min-width: 1100px) 1100px, 100vw" className="object-cover" />
+        <Image src={postImage(post)} alt={post.title} fill preload sizes="(min-width: 1100px) 1100px, 100vw" className="object-cover object-top" />
       </div>
 
       <article className="doc mx-auto max-w-[760px]">

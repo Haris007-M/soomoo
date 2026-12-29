@@ -263,3 +263,188 @@ body {
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
     0 18px 50px -24px rgba(43, 42, 38, 0.28);
 }
+
+/* ============================================================
+   3D motion. Scroll effects are CSS only and run where the browser supports scroll timelines;
+   pointer effects read --px/--py/--rx/--ry set by components/Motion.tsx.
+   ============================================================ */
+.hero-depth {
+  background: radial-gradient(ellipse at 50% 30%, #f7f4ef 0%, #e9e3d9 55%, #ddd5c8 100%);
+}
+.hero-sun {
+  left: 4%;
+  top: 8%;
+  width: 46vw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 238, 205, 0.95), rgba(255, 238, 205, 0) 68%);
+}
+.layer {
+  translate: calc(var(--px, 0) * var(--depth)) calc(var(--py, 0) * var(--depth) * 0.5);
+  transition: translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+[data-tilt] {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Turning block */
+.turn-stage {
+  --w: min(66vw, 38svh, 440px);
+  display: grid;
+  place-items: center;
+  perspective: 1500px;
+  padding-block: 2rem;
+}
+.turn-block {
+  position: relative;
+  width: var(--w);
+  aspect-ratio: 2 / 3;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--w) / -2)) rotateY(-24deg);
+}
+.turn-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--sand);
+  backface-visibility: hidden;
+}
+@media (min-width: 768px) {
+  .turn-stage {
+    --w: min(34vw, 48svh, 440px);
+  }
+}
+
+@keyframes pull-back {
+  from {
+    transform: scale(1.22);
+  }
+}
+@keyframes sun-slide {
+  from {
+    transform: translateX(36vw) scale(0.8);
+  }
+}
+@keyframes word-rise {
+  from {
+    opacity: 0;
+    transform: translateY(65%);
+  }
+}
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes word-sink {
+  to {
+    transform: translateY(38%);
+  }
+}
+@keyframes rise-3d {
+  from {
+    opacity: 0;
+    transform: perspective(1100px) translateY(70px) rotateX(16deg) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1100px) translateY(0) rotateX(0deg) scale(1);
+  }
+}
+@keyframes photo-drift {
+  from {
+    transform: scale(1.18);
+  }
+}
+@keyframes stand-up {
+  from {
+    transform: translateY(var(--from, 22%));
+  }
+}
+/* Pauses on each side, turns between them */
+@keyframes turn {
+  0%,
+  6% {
+    transform: translateZ(calc(var(--w) / -2)) rotateY(0deg);
+  }
+  26%,
+  32% {
+    transform: translateZ(calc(var(--w) / -2)) rotateY(-90deg);
+  }
+  50%,
+  56% {
+    transform: translateZ(calc(var(--w) / -2)) rotateY(-180deg);
+  }
+  74%,
+  80% {
+    transform: translateZ(calc(var(--w) / -2)) rotateY(-270deg);
+  }
+  96%,
+  100% {
+    transform: translateZ(calc(var(--w) / -2)) rotateY(-360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-model {
+    transform-origin: 50% 35%;
+    animation: pull-back 1.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+  .hero-sun {
+    animation: sun-slide 1.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+  .hero-word {
+    animation: word-rise 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.35s backwards;
+  }
+  .hero-fade {
+    animation: hero-fade 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.7s backwards;
+  }
+  @supports (animation-timeline: view()) {
+    .hero-word-scroll {
+      animation: word-sink linear both;
+      animation-timeline: scroll();
+      animation-range: 0 100svh;
+    }
+    .reveal {
+      transform-origin: 50% 100%;
+      animation: rise-3d linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    .drift {
+      animation: photo-drift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 55%;
+    }
+    .stand-up {
+      animation: stand-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 50%;
+    }
+    .turn-track {
+      height: 340svh;
+      view-timeline: --turn block;
+    }
+    .turn-pin {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      align-content: center;
+    }
+    .turn-block {
+      animation: turn linear both;
+      animation-timeline: --turn;
+      animation-range: contain 0% contain 100%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .layer,
+  [data-tilt] {
+    translate: none;
+    transform: none;
+    transition: none;
+  }
+}

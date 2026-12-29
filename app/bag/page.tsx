@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMeta({
   noindex: true,
 });
 
-const PAIR_SLUGS = ["heavy-hoodie-rust", "field-bomber", "leather-flight-jacket", "black-zip-hoodie"];
+const PAIR_SLUGS = ["black-leather-jacket", "olive-sherpa-collar-jacket", "sage-hooded-puffer", "grey-plaid-jacket"];
 
 export default async function BagPage() {
   const [products, socials] = await Promise.all([getProducts(), getSocials()]);

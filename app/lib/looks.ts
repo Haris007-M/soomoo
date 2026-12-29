@@ -13,12 +13,12 @@ export type Look = {
 };
 
 export const LOOKS: Look[] = [
-  { name: "The Fleece Look", image: "/images/looks/look01.webp", w: 282, h: 840, product: "utility-fleece-jacket", thumb: "50% 24%" },
-  { name: "The Bomber Look", image: "/images/looks/look02.webp", w: 281, h: 848, product: "classic-bomber-jacket", thumb: "50% 24%" },
-  { name: "The Puffer Look", image: "/images/looks/look03.webp", w: 281, h: 853, product: "puffer-jacket", thumb: "50% 24%" },
-  { name: "The Denim Look", image: "/images/looks/look04.webp", w: 282, h: 851, product: "sherpa-lined-denim-jacket", thumb: "50% 24%" },
-  { name: "The Stand Collar Look", image: "/images/looks/look05.webp", w: 285, h: 855, product: "stand-collar-bomber", thumb: "50% 24%" },
-  { name: "The Flight Look", image: "/images/looks/look06.webp", w: 286, h: 859, product: "leather-flight-jacket", thumb: "50% 24%" },
-  { name: "The Biker Look", image: "/images/looks/look07.webp", w: 275, h: 856, product: "leather-biker-racer-jacket", thumb: "50% 24%" },
-  { name: "The Varsity Look", image: "/images/looks/look08.webp", w: 370, h: 1177, product: "varsity-jacket", thumb: "50% 24%" },
+  { name: "The Espresso Look", image: "/images/looks/jacket01.webp", w: 361, h: 1128, product: "espresso-stand-collar-bomber", thumb: "50% 24%" },
+  { name: "The Ribbed Look", image: "/images/looks/jacket02.webp", w: 355, h: 1128, product: "khaki-ribbed-bomber", thumb: "50% 24%" },
+  { name: "The Leather Look", image: "/images/looks/jacket03.webp", w: 358, h: 1128, product: "black-leather-jacket", thumb: "50% 24%" },
+  { name: "The Sherpa Look", image: "/images/looks/jacket04.webp", w: 358, h: 1128, product: "olive-sherpa-collar-jacket", thumb: "50% 24%" },
+  { name: "The Heather Look", image: "/images/looks/jacket05.webp", w: 354, h: 1128, product: "grey-heathered-bomber", thumb: "50% 24%" },
+  { name: "The Plaid Look", image: "/images/looks/jacket06.webp", w: 355, h: 1128, product: "grey-plaid-jacket", thumb: "50% 24%" },
+  { name: "The Fur Collar Look", image: "/images/looks/jacket07.webp", w: 358, h: 1128, product: "navy-grey-fur-collar-jacket", thumb: "50% 24%" },
+  { name: "The Suede Look", image: "/images/looks/jacket08.webp", w: 355, h: 1128, product: "taupe-suede-finish-jacket", thumb: "50% 24%" },
 ];

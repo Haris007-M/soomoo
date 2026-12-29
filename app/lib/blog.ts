@@ -1,5 +1,5 @@
 // soomoo blog: sample articles written for search (buying guides and care).
-import { getProduct } from "./products";
+import { photo } from "./products";
 
 // Each section is [heading, ...paragraphs]. "shop" lists the catalogue slugs shown under the post.
 
@@ -10,7 +10,7 @@ export type Post = {
   date: string; // ISO date
   read: number; // minutes
   tag: string;
-  cover: [productSlug: string, imageIndex: number]; // the cover photo is one of that product's photos
+  cover: string; // photo URL or /path
   body: [string, ...string[]][];
   shop: string[];
 };
@@ -23,7 +23,7 @@ export const POSTS: Post[] = [
     date: "2026-11-18",
     read: 4,
     tag: "Guides",
-    cover: ["camel-wool-overcoat", 1],
+    cover: photo("1619603364937-8d7af41ef206"),
     body: [
       [
         "Start with the fabric",
@@ -43,7 +43,7 @@ export const POSTS: Post[] = [
         "Camel, charcoal, black and oat go with almost everything. If this is your only coat, start there and add colour with a hoodie or scarf instead.",
       ],
     ],
-    shop: ["camel-wool-overcoat", "camel-wool-shacket", "sherpa-lined-denim-jacket"],
+    shop: ["grey-plaid-jacket", "camel-sherpa-collar-jacket", "black-leather-jacket"],
   },
   {
     slug: "wool-coat-or-puffer",
@@ -52,7 +52,7 @@ export const POSTS: Post[] = [
     date: "2026-11-04",
     read: 3,
     tag: "Guides",
-    cover: ["puffer-jacket", 0],
+    cover: "/images/products/sage-hooded-puffer-1.jpg",
     body: [
       [
         "How each keeps you warm",
@@ -71,7 +71,7 @@ export const POSTS: Post[] = [
         "If you can only have one, pick the one that suits your weather. If you can have two, a wool coat and a puffer cover almost every winter day.",
       ],
     ],
-    shop: ["cloud-puffer-black", "puffer-jacket", "ivory-overcoat"],
+    shop: ["sage-hooded-puffer", "navy-padded-bomber", "grey-plaid-jacket"],
   },
   {
     slug: "heavyweight-hoodie-guide",
@@ -80,7 +80,7 @@ export const POSTS: Post[] = [
     date: "2026-10-21",
     read: 3,
     tag: "Guides",
-    cover: ["heavy-hoodie-rust", 0],
+    cover: photo("1578768079052-aa76e52ff62e"),
     body: [
       [
         "What GSM means",
@@ -95,7 +95,7 @@ export const POSTS: Post[] = [
         "A boxy fit should be wider through the body with shoulders that drop slightly. Sleeves should end at the wrist with the cuff gathered, not bunched.",
       ],
     ],
-    shop: ["heavy-hoodie-rust", "everyday-hoodie-grey", "black-zip-hoodie"],
+    shop: ["khaki-ribbed-bomber", "grey-heathered-bomber", "espresso-stand-collar-bomber"],
   },
   {
     slug: "how-to-care-for-a-wool-coat",
@@ -104,7 +104,7 @@ export const POSTS: Post[] = [
     date: "2026-10-07",
     read: 3,
     tag: "Care",
-    cover: ["camel-wool-shacket", 1],
+    cover: photo("1737508945707-ebdccee97cc5"),
     body: [
       [
         "Brush it after wearing",
@@ -123,11 +123,11 @@ export const POSTS: Post[] = [
         "At the end of winter, clean it, then store it in a breathable cotton bag with cedar to keep moths away. Avoid plastic covers.",
       ],
     ],
-    shop: ["camel-wool-shacket", "camel-wool-overcoat", "leather-flight-jacket"],
+    shop: ["grey-plaid-jacket", "grey-heathered-bomber", "cream-sherpa-collar-jacket"],
   },
 ];
 
-export const postImage = (p: Post) => getProduct(p.cover[0])!.images[p.cover[1]];
+export const postImage = (p: Post) => p.cover;
 
 export const getPost = (slug: string) => POSTS.find((p) => p.slug === slug);
 

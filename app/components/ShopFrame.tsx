@@ -2,6 +2,7 @@
 
 import { useSelectedLayoutSegment } from "next/navigation";
 import type { CSSProperties, ReactNode } from "react";
+import Motion from "./Motion";
 
 // The storefront chrome (announcement, navbar, footer, WhatsApp button). The admin area has its own
 // layout, so on /admin/* this renders just the page. The pieces are server components passed in as props.
@@ -36,6 +37,7 @@ export default function ShopFrame({
       {chat}
       {popup}
       {tracker}
+      <Motion />
     </div>
   );
 }

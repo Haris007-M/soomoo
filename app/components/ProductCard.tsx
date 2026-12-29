@@ -9,7 +9,7 @@ export default function ProductCard({ product, sizes = "(min-width: 1024px) 25vw
   const href = `/product/${product.slug}`;
   return (
     <div className="reveal group relative block">
-      <div className="relative aspect-[3/4] overflow-hidden rounded-3xl bg-sand">
+      <div data-tilt className="relative aspect-[3/4] overflow-hidden rounded-3xl bg-sand">
         <Link href={href} tabIndex={-1} aria-hidden="true" className="absolute inset-0 block">
           {main && (
             <Image
@@ -17,7 +17,7 @@ export default function ProductCard({ product, sizes = "(min-width: 1024px) 25vw
               alt=""
               fill
               sizes={sizes}
-              className="object-cover transition-transform duration-[800ms] ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-[1.035]"
+              className="object-cover object-top transition-transform duration-[800ms] ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-[1.035]"
             />
           )}
           {alt && (
@@ -27,12 +27,12 @@ export default function ProductCard({ product, sizes = "(min-width: 1024px) 25vw
               fill
               sizes={sizes}
               loading="eager"
-              className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+              className="object-cover object-top opacity-0 transition-opacity duration-500 group-hover:opacity-100"
             />
           )}
         </Link>
         {product.inStock === false && <span className="glass absolute left-3 top-3 z-[2] rounded-full px-2.5 py-1 text-[0.72rem]">Sold out</span>}
-        {product.isNew && product.inStock !== false && <span className="glass absolute left-3 top-3 z-[2] rounded-full px-2.5 py-1 text-[0.72rem]">New</span>}
+        {product.isNew && product.inStock !== false && <span className="absolute left-3 top-3 z-[2] rounded-full bg-ink px-3 py-1 text-[0.75rem] font-medium text-white">New</span>}
         <AddToBag product={product} />
       </div>
       <Link href={href} className="block">
