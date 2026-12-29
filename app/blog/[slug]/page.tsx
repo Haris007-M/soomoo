@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
 // The page shell renders instantly; the article streams in (keeps navigations instant).
 export default function PostPage({ params }: PageProps<"/blog/[slug]">) {
   return (
-    <div className="page-in mx-auto w-full max-w-[1400px] px-4 pt-[110px] md:px-8">
+    <div className="page-in mx-auto w-full max-w-[1400px] px-4 pt-[92px] md:px-8">
       <Suspense fallback={<div className="h-[60svh]" aria-hidden="true" />}>
         <Article params={params} />
       </Suspense>
@@ -95,7 +95,7 @@ async function Article({ params }: { params: PageProps<"/blog/[slug]">["params"]
         ))}
       </article>
 
-      <section className="pt-[clamp(48px,6vw,96px)]" aria-label="Shop the story">
+      <section className="pt-[clamp(32px,4vw,56px)]" aria-label="Shop the story">
         <SectionHead title="Shop the story" href="/shop" link="Shop all" />
         <div className="grid grid-cols-2 gap-x-3 gap-y-7 lg:grid-cols-4">
           {shop.map((p) => (
@@ -104,7 +104,7 @@ async function Article({ params }: { params: PageProps<"/blog/[slug]">["params"]
         </div>
       </section>
 
-      <section className="pt-[clamp(48px,6vw,96px)]" aria-label="More from the blog">
+      <section className="pt-[clamp(32px,4vw,56px)]" aria-label="More from the blog">
         <SectionHead title="More from the blog" href="/blog" link="All posts" />
         <div className="grid gap-x-3 gap-y-7 md:grid-cols-2 lg:grid-cols-3">
           {more.map((p) => (

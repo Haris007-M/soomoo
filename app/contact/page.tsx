@@ -30,7 +30,7 @@ const FAQ = [
 
 export default function ContactPage() {
   return (
-    <div className="page-in mx-auto w-full max-w-[1400px] px-4 pt-[110px] md:px-8">
+    <div className="page-in mx-auto w-full max-w-[1400px] px-4 pt-[92px] md:px-8">
       <h1 className="mb-7 font-serif text-[clamp(3.2rem,8vw,7.4rem)] leading-[0.88] tracking-[-0.02em]">Say hello.</h1>
       <div className="grid items-stretch gap-3 md:grid-cols-2">
         <ContactForm />
@@ -39,7 +39,7 @@ export default function ContactPage() {
         </div>
       </div>
 
-      <section className="pt-[clamp(48px,6vw,96px)]" aria-label="Contact details">
+      <section className="pt-[clamp(32px,4vw,56px)]" aria-label="Contact details">
         <div className="grid gap-3 md:grid-cols-3">
           {INFO.map((c) => (
             <div key={c.label} className="rounded-3xl border border-line p-5">
@@ -50,7 +50,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section id="faq" className="scroll-mt-24 pt-[clamp(48px,6vw,96px)]" aria-label="Questions">
+      <section id="faq" className="scroll-mt-24 pt-[clamp(32px,4vw,56px)]" aria-label="Questions">
         <SectionHead title="Questions" />
         <Accordion items={FAQ.map((f) => ({ q: f.q, a: f.a }))} openFirst />
       </section>

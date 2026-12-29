@@ -45,7 +45,11 @@ export function Banner({
   sizes?: string;
 }) {
   return (
-    <div className="reveal relative h-[clamp(420px,70svh,720px)] overflow-hidden rounded-[2rem] bg-[#cfd3d4]">
+    <div
+      className={`reveal relative w-full overflow-hidden rounded-[2rem] bg-[#cfd3d4] ${
+        clip ? "h-[clamp(560px,80svh,720px)] md:aspect-[21/9] md:h-auto md:min-h-[420px]" : "h-[clamp(420px,70svh,720px)]"
+      }`}
+    >
       {clip && <BannerVideo clip={clip} alt={alt} />}
       {src && <Image src={src} alt={looks ? "" : alt} fill sizes={sizes} className="object-cover" style={{ objectPosition: position }} />}
       {looks && (

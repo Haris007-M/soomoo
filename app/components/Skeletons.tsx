@@ -4,7 +4,7 @@ export function GridSkeleton({ withHeader = false }: { withHeader?: boolean }) {
   return (
     <div aria-hidden="true" className="animate-pulse">
       {withHeader && (
-        <div className="pt-[110px]">
+        <div className="pt-[92px]">
           <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
             <div className="flex flex-col justify-end gap-3 py-2">
               <div className="h-16 w-64 rounded-2xl bg-sand md:h-24" />

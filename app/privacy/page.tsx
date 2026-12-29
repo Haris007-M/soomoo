@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMeta({
 
 export default function PrivacyPage() {
   return (
-    <div className="page-in mx-auto w-full max-w-[1400px] px-4 pt-[110px] md:px-8">
+    <div className="page-in mx-auto w-full max-w-[1400px] px-4 pt-[92px] md:px-8">
       <PageHead title="Privacy" em="policy." sub="Last updated 3 December 2026" />
       <Note>Template text for the soomoo launch. Have it checked by a legal professional and fill in your company details before going live.</Note>
       <Doc

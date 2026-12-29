@@ -288,34 +288,6 @@ body {
   transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-/* Turning block */
-.turn-stage {
-  --w: min(66vw, 38svh, 440px);
-  display: grid;
-  place-items: center;
-  perspective: 1500px;
-  padding-block: 2rem;
-}
-.turn-block {
-  position: relative;
-  width: var(--w);
-  aspect-ratio: 2 / 3;
-  transform-style: preserve-3d;
-  transform: translateZ(calc(var(--w) / -2)) rotateY(-24deg);
-}
-.turn-face {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  background: var(--sand);
-  backface-visibility: hidden;
-}
-@media (min-width: 768px) {
-  .turn-stage {
-    --w: min(34vw, 48svh, 440px);
-  }
-}
-
 @keyframes pull-back {
   from {
     transform: scale(1.22);
@@ -363,29 +335,6 @@ body {
     transform: translateY(var(--from, 22%));
   }
 }
-/* Pauses on each side, turns between them */
-@keyframes turn {
-  0%,
-  6% {
-    transform: translateZ(calc(var(--w) / -2)) rotateY(0deg);
-  }
-  26%,
-  32% {
-    transform: translateZ(calc(var(--w) / -2)) rotateY(-90deg);
-  }
-  50%,
-  56% {
-    transform: translateZ(calc(var(--w) / -2)) rotateY(-180deg);
-  }
-  74%,
-  80% {
-    transform: translateZ(calc(var(--w) / -2)) rotateY(-270deg);
-  }
-  96%,
-  100% {
-    transform: translateZ(calc(var(--w) / -2)) rotateY(-360deg);
-  }
-}
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-model {
@@ -422,21 +371,6 @@ body {
       animation: stand-up linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 50%;
-    }
-    .turn-track {
-      height: 340svh;
-      view-timeline: --turn block;
-    }
-    .turn-pin {
-      position: sticky;
-      top: 0;
-      height: 100svh;
-      align-content: center;
-    }
-    .turn-block {
-      animation: turn linear both;
-      animation-timeline: --turn;
-      animation-range: contain 0% contain 100%;
     }
   }
 }

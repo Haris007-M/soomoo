@@ -23,7 +23,7 @@ export default function FaqPage() {
     mainEntity: FAQ.flatMap((g) => g.items).map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })),
   };
   return (
-    <div className="page-in mx-auto w-full max-w-[1400px] px-4 pt-[110px] md:px-8">
+    <div className="page-in mx-auto w-full max-w-[1400px] px-4 pt-[92px] md:px-8">
       <JsonLd data={jsonLd} />
       <PageHead
         title="Questions"

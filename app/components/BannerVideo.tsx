@@ -2,9 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// The film is upright, so on desktop it fills the right side and fades into the dark banner behind the title.
-const FILM =
-  "absolute inset-y-0 right-0 h-full w-full object-cover object-top md:w-[58%] md:[mask-image:linear-gradient(90deg,transparent,#000_38%)]";
+// The model is shown head to foot: on phones the film sits above the title, on desktop it fills the 21:9 banner.
+const FILM = "absolute inset-x-0 top-0 h-[calc(100%-11.5rem)] w-full object-cover md:h-full";
 
 // Silent looping film in a banner. clip is the path without extension: .mp4 is the film, .webp its first frame.
 // It loads and plays only while on screen.
@@ -36,7 +35,7 @@ export default function BannerVideo({ clip, alt }: { clip: string; alt: string }
 
   return (
     <>
-      <div className="absolute inset-0 bg-[#1b2126]" />
+      <div className="absolute inset-0 bg-[#0a0b0d]" />
       <img src={`${clip}.webp`} alt={alt} loading="lazy" className={FILM} />
       <video
         ref={ref}

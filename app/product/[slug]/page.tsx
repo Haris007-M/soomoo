@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: PageProps<"/product/[slug]">)
 // The page shell renders instantly; the product-specific part streams in (keeps navigations instant).
 export default function ProductPage({ params }: PageProps<"/product/[slug]">) {
   return (
-    <div className="page-in mx-auto w-full max-w-[1400px] px-4 pt-[110px] md:px-8">
+    <div className="page-in mx-auto w-full max-w-[1400px] px-4 pt-[92px] md:px-8">
       <Suspense fallback={<ProductSkeleton />}>
         <ProductDetails params={params} />
       </Suspense>
@@ -93,7 +93,7 @@ async function ProductDetails({ params }: { params: PageProps<"/product/[slug]">
         </div>
       </div>
 
-      <section className="pt-[clamp(48px,6vw,96px)]" aria-label="You may also like">
+      <section className="pt-[clamp(32px,4vw,56px)]" aria-label="You may also like">
         <SectionHead title="You may also like" href="/shop" link="Shop all" />
         <div className="grid grid-cols-2 gap-x-3 gap-y-7 lg:grid-cols-4">
           {related.map((p) => (

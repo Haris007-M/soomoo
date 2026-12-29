@@ -44,7 +44,7 @@ export default async function Footer() {
   const socials = await getSocials();
   const social = SOCIAL_LABELS.filter(([k]) => socials[k]?.startsWith("http"));
   return (
-    <footer className="relative mx-auto mt-[clamp(56px,7vw,110px)] w-full max-w-[1400px] px-4 pb-7 md:px-8">
+    <footer className="relative mx-auto mt-[clamp(32px,4vw,56px)] w-full max-w-[1400px] px-4 pb-7 md:px-8">
       <p aria-hidden="true" className="relative z-0 select-none font-serif text-[clamp(5rem,19vw,17rem)] leading-[0.8] tracking-[-0.04em]">
         {BRAND.name}
       </p>

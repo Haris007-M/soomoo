@@ -7,7 +7,7 @@ export default function ShopHeader({ title, count, image, current }: { title: st
   const local = image.startsWith("/"); // full product shots are shown whole, not cropped
   const tabs = [{ slug: "", name: "All" }, ...CATEGORIES];
   return (
-    <div className="pt-[110px]">
+    <div className="pt-[92px]">
       <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
         <div className="flex flex-col justify-end py-2">
           <h1 className="font-serif text-[clamp(3.2rem,8vw,7.4rem)] leading-[0.88] tracking-[-0.02em]">{title}</h1>

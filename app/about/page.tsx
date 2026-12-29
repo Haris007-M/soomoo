@@ -23,7 +23,7 @@ const VALUES = [
 
 export default function AboutPage() {
   return (
-    <div className="page-in mx-auto w-full max-w-[1400px] px-4 pt-[110px] md:px-8">
+    <div className="page-in mx-auto w-full max-w-[1400px] px-4 pt-[92px] md:px-8">
       <h1 className="mb-7 font-serif text-[clamp(3.2rem,8vw,7.4rem)] leading-[0.88] tracking-[-0.02em]">
         Fewer pieces.
         <br />
@@ -40,13 +40,13 @@ export default function AboutPage() {
         ))}
       </div>
 
-      <section className="pt-[clamp(48px,6vw,96px)]" aria-label="Our story">
+      <section className="pt-[clamp(32px,4vw,56px)]" aria-label="Our story">
         <p className="reveal max-w-[20em] font-serif text-[clamp(1.8rem,3.4vw,3rem)] leading-[1.12]">
           soomoo makes coats, jackets and hoodies we wear ourselves first — cut clean, made to last more than one winter.
         </p>
       </section>
 
-      <section className="pt-[clamp(48px,6vw,96px)]" aria-label="What we care about">
+      <section className="pt-[clamp(32px,4vw,56px)]" aria-label="What we care about">
         <div className="grid gap-3 md:grid-cols-3">
           {VALUES.map((v) => (
             <div key={v.title} className="reveal">
@@ -60,7 +60,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="pt-[clamp(48px,6vw,96px)]" aria-label="Shop">
+      <section className="pt-[clamp(32px,4vw,56px)]" aria-label="Shop">
         <Banner href="/shop" src="/images/scenes/banner-about.webp" position="69% 10%" alt="Man in a grey plaid jacket on a sunlit terrace" line1="See the" line2="collection." cta="Shop now" />
       </section>
     </div>

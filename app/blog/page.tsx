@@ -17,7 +17,7 @@ export const metadata: Metadata = pageMeta({
 export default function BlogPage() {
   const [first, ...rest] = POSTS;
   return (
-    <div className="page-in mx-auto w-full max-w-[1400px] px-4 pt-[110px] md:px-8">
+    <div className="page-in mx-auto w-full max-w-[1400px] px-4 pt-[92px] md:px-8">
       <PageHead title="Blog" sub="Guides, care and notes from the studio." />
 
       <Link href={`/blog/${first.slug}`} className="reveal group grid gap-3 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
@@ -41,7 +41,7 @@ export default function BlogPage() {
         </div>
       </Link>
 
-      <section className="pt-[clamp(48px,6vw,96px)]" aria-label="More posts">
+      <section className="pt-[clamp(32px,4vw,56px)]" aria-label="More posts">
         <div className="grid gap-x-3 gap-y-7 md:grid-cols-2 lg:grid-cols-3">
           {rest.map((p) => (
             <PostCard key={p.slug} post={p} />

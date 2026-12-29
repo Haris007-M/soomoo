@@ -21,7 +21,7 @@ export default async function LookbookPage() {
     ...products.slice().reverse().map((p) => ({ p, src: p.images[0] })),
   ];
   return (
-    <div className="page-in mx-auto w-full max-w-[1400px] px-4 pt-[110px] md:px-8">
+    <div className="page-in mx-auto w-full max-w-[1400px] px-4 pt-[92px] md:px-8">
       <div className="mb-7 flex flex-wrap items-end justify-between gap-5">
         <h1 className="font-serif text-[clamp(3.2rem,8vw,7.4rem)] leading-[0.88] tracking-[-0.02em]">
           Lookbook

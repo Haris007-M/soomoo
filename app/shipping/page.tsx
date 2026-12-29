@@ -23,7 +23,7 @@ const BAND = [
 
 export default function ShippingPage() {
   return (
-    <div className="page-in mx-auto w-full max-w-[1400px] px-4 pt-[110px] md:px-8">
+    <div className="page-in mx-auto w-full max-w-[1400px] px-4 pt-[92px] md:px-8">
       <PageHead title="Shipping" em="& returns." sub={`Simple, and free over ${FREE}.`} />
 
       <div className="mb-[clamp(36px,5vw,64px)] grid gap-3 md:grid-cols-3">

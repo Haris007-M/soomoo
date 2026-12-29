@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMeta({
 
 export default function SizeGuidePage() {
   return (
-    <div className="page-in mx-auto w-full max-w-[1400px] px-4 pt-[110px] md:px-8">
+    <div className="page-in mx-auto w-full max-w-[1400px] px-4 pt-[92px] md:px-8">
       <PageHead title="Size" em="guide." sub="Our pieces run true to size." />
       <Doc
         sections={[
