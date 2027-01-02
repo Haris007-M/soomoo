@@ -9,7 +9,7 @@ export default function ProductGallery({ images, name }: { images: string[]; nam
   const many = images.length > 1;
   return (
     <div className={`grid gap-2.5 ${many ? "md:grid-cols-[minmax(0,1fr)_minmax(0,6.4fr)]" : ""}`}>
-      <div className="relative aspect-[3/4] overflow-hidden rounded-[1.75rem] bg-sand md:order-2 md:self-start">
+      <div data-fly-source className="relative aspect-[3/4] overflow-hidden rounded-[1.75rem] bg-sand md:order-2 md:self-start">
         {images.map((src, i) => (
           <Image
             key={src}
@@ -18,6 +18,7 @@ export default function ProductGallery({ images, name }: { images: string[]; nam
             aria-hidden={i !== active}
             fill
             preload={i === 0}
+            loading={i === 1 ? "eager" : undefined} // the flat shot, used by the add-to-bag animation
             sizes="(min-width: 1024px) 46vw, (min-width: 768px) 82vw, 100vw"
             className={`object-cover object-top transition-opacity duration-300 ${i === active ? "opacity-100" : "opacity-0"}`}
           />

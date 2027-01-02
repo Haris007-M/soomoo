@@ -134,7 +134,7 @@ export default function BagView({ products, channelUrl }: { products: Product[];
   }
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
       <ul className="grid gap-2.5">
         {rows.map((r) => {
           const key = { slug: r.slug, color: r.color, size: r.size };
@@ -164,17 +164,27 @@ export default function BagView({ products, channelUrl }: { products: Product[];
                       +
                     </button>
                   </span>
-                  <button type="button" onClick={() => cart.setQty(key, 0)} className="ml-2.5 text-sm text-muted underline">
-                    Remove
-                  </button>
                 </div>
               </div>
-              <span className="whitespace-nowrap tabular-nums">{formatPrice(r.p.price * r.qty)}</span>
+              <div className="flex flex-col items-end justify-between gap-3 self-stretch py-1">
+                <span className="whitespace-nowrap tabular-nums">{formatPrice(r.p.price * r.qty)}</span>
+                <button
+                  type="button"
+                  onClick={() => cart.setQty(key, 0)}
+                  aria-label={`Remove ${r.p.name}, ${r.color}, size ${r.size}`}
+                  title="Remove"
+                  className="grid h-10 w-10 place-items-center rounded-full bg-[#d22f27]/10 text-[#d22f27] transition-colors hover:bg-[#d22f27] hover:text-white"
+                >
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M3.5 5.5h13M8 5.5V3.5h4v2M5 5.5l.8 11h8.4l.8-11M8.3 8.5v5M11.7 8.5v5" />
+                  </svg>
+                </button>
+              </div>
             </li>
           );
         })}
       </ul>
-      <aside className="grid gap-3 rounded-[1.75rem] border border-line bg-white/60 p-6 lg:sticky lg:top-[100px]">
+      <aside className="grid grid-cols-[minmax(0,1fr)] gap-3 rounded-[1.75rem] border border-line bg-white/60 p-6 lg:sticky lg:top-[100px]">
         <div className="flex justify-between">
           <span>Subtotal</span>
           <span className="tabular-nums">{formatPrice(subtotal)}</span>
@@ -194,7 +204,7 @@ export default function BagView({ products, channelUrl }: { products: Product[];
           <span className="tabular-nums">{formatPrice(total)}</span>
         </div>
 
-        <div className="grid gap-1.5 border-t border-line pt-4">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-1.5 border-t border-line pt-4">
           <div className="flex gap-2">
             <input
               value={coupon}
@@ -225,7 +235,7 @@ export default function BagView({ products, channelUrl }: { products: Product[];
           )}
         </div>
 
-        <form className="grid gap-2.5 border-t border-line pt-4" onSubmit={submit}>
+        <form className="grid grid-cols-[minmax(0,1fr)] gap-2.5 border-t border-line pt-4" onSubmit={submit}>
           <p className="font-medium">Your details</p>
           {[
             { name: "name", label: "Full name", type: "text", auto: "name" },

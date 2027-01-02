@@ -60,10 +60,12 @@ function BagIcon() {
   );
 }
 
-export default function Navbar() {
+// `slugs` are the products on sale now. Saved items whose product has left the shop are not shown in the bag,
+// so they are not counted here either.
+export default function Navbar({ slugs }: { slugs: string[] }) {
   const pathname = usePathname();
   const selected = indexFor(pathname);
-  const bagCount = countOf(useCart());
+  const bagCount = countOf(useCart().filter((i) => slugs.includes(i.slug)));
   const [hovered, setHovered] = useState<number | null>(null);
   const [openMenu, setOpenMenu] = useState<number | null>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -364,6 +366,7 @@ export default function Navbar() {
 
           <Link
             href="/bag"
+            data-bag-target
             onClick={choose}
             className="ml-1 flex h-10 items-center gap-2 rounded-full bg-white/70 px-4 text-[0.9rem] font-medium text-ink shadow-[inset_0_0_0_1px_rgba(20,20,20,0.08)] transition-colors hover:bg-white"
           >
@@ -379,6 +382,7 @@ export default function Navbar() {
         <div className="flex items-center gap-2 lg:hidden">
           <Link
             href="/bag"
+            data-bag-target
             aria-label={`Bag, ${bagCount} items`}
             className="glass relative grid h-12 w-12 place-items-center rounded-full"
           >

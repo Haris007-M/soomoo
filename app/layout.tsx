@@ -7,6 +7,7 @@ import WhatsAppChat from "./components/WhatsAppChat";
 import ShopFrame from "./components/ShopFrame";
 import Tracker from "./components/Tracker";
 import { loadAnnouncements } from "./components/AnnouncementBar";
+import { getProducts } from "./lib/catalog";
 import { BRAND } from "./lib/brand";
 import { sans, serif } from "./lib/fonts";
 import { KEYWORDS, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./lib/site";
@@ -37,13 +38,13 @@ const siteLd = {
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const { barHeight, bar, popup } = await loadAnnouncements();
+  const [{ barHeight, bar, popup }, products] = await Promise.all([loadAnnouncements(), getProducts()]);
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${sans.variable} ${serif.variable} h-full antialiased`} style={brandVars}>
       {/* suppressHydrationWarning: browser extensions (for example ColorZilla) add attributes to <body> before React loads */}
       <body className="flex min-h-full flex-col" suppressHydrationWarning>
         <JsonLd data={siteLd} />
-        <ShopFrame barHeight={barHeight} bar={bar} popup={popup} navbar={<Navbar />} footer={<Footer />} chat={<WhatsAppChat />} tracker={<Tracker />}>
+        <ShopFrame barHeight={barHeight} bar={bar} popup={popup} navbar={<Navbar slugs={products.map((p) => p.slug)} />} footer={<Footer />} chat={<WhatsAppChat />} tracker={<Tracker />}>
           {children}
         </ShopFrame>
       </body>

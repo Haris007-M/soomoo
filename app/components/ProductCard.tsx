@@ -9,7 +9,7 @@ export default function ProductCard({ product, sizes = "(min-width: 1024px) 25vw
   const href = `/product/${product.slug}`;
   return (
     <div className="reveal group relative block">
-      <div data-tilt className="relative aspect-[3/4] overflow-hidden rounded-3xl bg-sand">
+      <div data-tilt data-fly-source className="relative aspect-[3/4] overflow-hidden rounded-3xl bg-sand">
         <Link href={href} tabIndex={-1} aria-hidden="true" className="absolute inset-0 block">
           {main && (
             <Image
